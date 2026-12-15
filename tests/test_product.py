@@ -101,11 +101,15 @@ class FrontEnd(unittest.TestCase):
         page = render_demo.build(self.dec, self.memo, config.BUILD / "test_index.html")
         html = page.read_text(encoding="utf-8")
         self.assertIn(config.PRODUCT, html)
-        self.assertIn("What it will not do", html)
+        self.assertIn("What it cannot do", html)
         self.assertIn("caught none of them", html)
         self.assertNotIn("NICO", html)
         self.assertNotIn("C:\\Users", html)
         self.assertGreater(len(html), 4000)
+        # the animated page: a replay control, no em dashes (stop-slop), and no cards-by-numbers
+        self.assertIn('id="replay"', html)
+        self.assertEqual(html.count("—"), 0, "em dash on the reader page")
+        self.assertEqual(html.count('class="doc"'), 8)
 
 
 if __name__ == "__main__":

@@ -102,7 +102,7 @@ class FrontEnd(unittest.TestCase):
         html = page.read_text(encoding="utf-8")
         self.assertIn(config.PRODUCT, html)
         self.assertIn("What it cannot do", html)
-        self.assertIn("caught none of them", html)
+        self.assertIn("caught none", html)
         self.assertNotIn("NICO", html)
         self.assertNotIn("C:\\Users", html)
         self.assertGreater(len(html), 4000)

@@ -1,11 +1,11 @@
-# IntakeDesk — technical notes
+# Intake — technical notes
 
 Plain-language version: [`README.md`](README.md). Every measured number: [`RESULTS.md`](RESULTS.md).
 
 ## One command
 
 ```
-python run_demo.py
+python run_demo.py [--input <folder>]
 ```
 
 Preflight (store present, deps importable) → triage the eight sample PDFs into
@@ -15,13 +15,13 @@ render `docs/index.html` from that run. Writes only into `build/` and `docs/`.
 ## Layout
 
 ```
-src/intakedesk/
+src/intake/
   config.py          one place for paths, the fictional persona, the review threshold, PRODUCT
   ocr.py             PDF text layer first, else local RapidOCR (ONNX, CPU)
   triage.py          classify → extract → plausibility → routing decision + review queue
   local_model.py     logistic regression exposing choice / noul / score; calibration in RESULTS
   plan.py            facts from documents (read / inferred / supplied) → predicates → workplan
-  render_demo.py     the front-end page, generated from the run, no literals
+  render_demo.py     the reader page: theme toggle, drop zone, reveals, numbers from build/metrics*.json
   eval.py            field-level scoring against ground truth
   strategy/parse.py  Markdown → SQLite, rules only, byte-reproducible
   strategy/predicates.py  15 eligibility predicates → True / False / None + reason

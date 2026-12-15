@@ -1,14 +1,10 @@
-# IntakeDesk
+# Intake
 
-**Drop in a client's tax documents. Each one comes back identified, filed, and either cleared or
-set aside for a human — then the same run lists which tax positions apply, which need one more
-fact, and which are ruled out.**
+**Drop in a client's tax documents. Each one comes back identified and filed, or set aside for a
+human. The same run then lists which tax positions apply, which need one more fact, and which are
+ruled out.**
 
 Synthetic documents only. No real taxpayer data, ever.
-
-> **Name note:** the product name is a placeholder. The Python package is `intakedesk` because a
-> package called `trace` would shadow Python's own `trace` module. Renaming the product is one
-> line in `src/intakedesk/config.py`.
 
 ---
 
@@ -16,7 +12,7 @@ Synthetic documents only. No real taxpayer data, ever.
 
 | If you are… | Open this | Takes |
 |---|---|---|
-| HR, recruiting, or screening this as a work sample | [`docs/index.html`](docs/index.html) — open the file, nothing to install | 60 seconds |
+| HR, recruiting, or screening this as a work sample | [`docs/index.html`](docs/index.html): open the file, nothing to install, dark mode included | 60 seconds |
 | A client or partner | the next two sections | 2 minutes |
 | An engineer | [`TECHNICAL.md`](TECHNICAL.md), then [`RESULTS.md`](RESULTS.md) | 10 minutes |
 
@@ -55,12 +51,14 @@ built.
 ```bash
 python -m venv .venv && .venv/Scripts/activate      # or: source .venv/bin/activate
 pip install -r requirements.txt
-python run_demo.py
+python run_demo.py                                  # the eight sample documents
+python run_demo.py --input "C:\path	o\documents"   # your own folder of PDFs
 ```
 
 Roughly ten seconds, offline, no key. It runs the eight sample documents in `data/sample/`
 (including one scan and one unreadable page), writes the workplan, and regenerates
-`docs/index.html` — the page you can open in a browser.
+`docs/index.html` — the page you can open in a browser: a drop zone, the recorded run replayed
+document by document, and the measured results with no dead links.
 
 ```
 8 documents · 7 filed · 1 needs a human

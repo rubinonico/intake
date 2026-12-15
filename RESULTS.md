@@ -1,4 +1,4 @@
-# IntakeDesk — measured results
+# Intake — measured results
 
 Run 2026-12-15 on a Windows box, CPU only, no API calls, no language model. Reproduce:
 
@@ -6,12 +6,12 @@ Run 2026-12-15 on a Windows box, CPU only, no API calls, no language model. Repr
 python data/synthetic/gen_corpus.py          # 132 documents, seeded
 PYTHONPATH=src python - <<'PY'                # text layer
 import json; from pathlib import Path
-from intakedesk import triage
+from intake import triage
 with open("build/decisions_full.jsonl","w") as fh:
     for f in sorted(Path("data/corpus").glob("*.pdf")):
         fh.write(json.dumps(triage.decide(f))+"\n")
 PY
-PYTHONPATH=src python -c "from intakedesk.eval import main; main('build/decisions_full.jsonl','build/metrics.json')"
+PYTHONPATH=src python -c "from intake.eval import main; main('build/decisions_full.jsonl','build/metrics.json')"
 ```
 
 The OCR pass is the same corpus rasterised to image-only PDFs and read back through RapidOCR
@@ -73,7 +73,7 @@ and not built, and it is the honest limit of the project.
 
 ## Decision layer
 
-`src/intakedesk/local_model.py`: logistic regression over 7 features, deterministic held-out
+`src/intake/local_model.py`: logistic regression over 7 features, deterministic held-out
 split by document-id hash (39 test documents), CPU only.
 
 | measure | result |

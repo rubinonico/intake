@@ -1,7 +1,7 @@
 """One place for paths and the one fictional persona. No cwd assumptions, no env vars."""
 from pathlib import Path
 
-PRODUCT = "IntakeDesk"   # one line; rename here and the page, memo and README follow
+PRODUCT = "Intake"   # one line; rename here and the page, memo and README follow
 
 PKG = Path(__file__).resolve().parent
 ROOT = PKG.parents[1]

@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from intakedesk import config, plan, render_demo, triage  # noqa: E402
+from intake import config, plan, render_demo, triage  # noqa: E402
 
 
 def main():
@@ -18,9 +18,10 @@ def main():
         sys.exit(f"missing strategy store: {config.STORE}")
     config.BUILD.mkdir(exist_ok=True)
 
-    files = sorted(config.SAMPLE.glob("*.pdf"))
+    src = Path(sys.argv[sys.argv.index("--input") + 1]) if "--input" in sys.argv else config.SAMPLE
+    files = sorted(src.glob("*.pdf"))
     if not files:
-        sys.exit(f"no sample documents in {config.SAMPLE}")
+        sys.exit(f"no PDF documents in {src}")
 
     decisions = config.BUILD / "decisions.jsonl"
     recs = []
@@ -35,6 +36,7 @@ def main():
     invented = [f"{r['doc_id']}.{k}" for r in recs
                 for k, v in (r.get("fields") or {}).items()
                 if v is not None and "XXXX" in str(v)]
+    print(f"source: {src}")
     print(f"{len(recs)} documents · {len(recs) - len(review)} filed · {len(review)} needs a human")
     assert not invented, f"a value was invented on {invented}"
 

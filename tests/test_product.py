@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from intakedesk import config, plan, render_demo, triage  # noqa: E402
-from intakedesk.strategy.predicates import PREDICATES  # noqa: E402
+from intake import config, plan, render_demo, triage  # noqa: E402
+from intake.strategy.predicates import PREDICATES  # noqa: E402
 
 
 class Store(unittest.TestCase):
@@ -101,8 +101,9 @@ class FrontEnd(unittest.TestCase):
         page = render_demo.build(self.dec, self.memo, config.BUILD / "test_index.html")
         html = page.read_text(encoding="utf-8")
         self.assertIn(config.PRODUCT, html)
-        self.assertIn("What it cannot do", html)
-        self.assertIn("caught none", html)
+        self.assertIn("cannot do", html)
+        self.assertIn("Two-digit errors caught", html)
+        self.assertIn("0 of 12", html)
         self.assertNotIn("NICO", html)
         self.assertNotIn("C:\\Users", html)
         self.assertGreater(len(html), 4000)

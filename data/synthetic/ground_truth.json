@@ -1,0 +1,1806 @@
+[
+ {
+  "doc_id": "W2-001",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "COASTLINE PROPERTIES LLC",
+   "employer_ein": "49-6740419",
+   "box1_wages": "57,473.04",
+   "box2_fed_withholding": "10,817.21"
+  },
+  "degraded_field": "box2_fed_withholding",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-002",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "COASTLINE PROPERTIES LLC",
+   "employer_ein": "48-2023719",
+   "box1_wages": "133,403.70",
+   "box2_fed_withholding": "3,823.15"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-003",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "COASTLINE PROPERTIES LLC",
+   "employer_ein": "88-1557975",
+   "box1_wages": "115,839.52",
+   "box2_fed_withholding": "9,036.99"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1_wages"
+ },
+ {
+  "doc_id": "W2-004",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "COASTLINE PROPERTIES LLC",
+   "employer_ein": "31-2773405",
+   "box1_wages": "72,507.03",
+   "box2_fed_withholding": "20,120.80"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-005",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "MERIDIAN HEALTH GROUP",
+   "employer_ein": "37-4342676",
+   "box1_wages": "122,458.81",
+   "box2_fed_withholding": "6,615.40"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-006",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "SUNSHINE HOLDINGS LP",
+   "employer_ein": "98-4607783",
+   "box1_wages": "72,322.82",
+   "box2_fed_withholding": "12,620.06"
+  },
+  "degraded_field": "box2_fed_withholding",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-007",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "FIFTH THIRD BANK",
+   "employer_ein": "58-4483941",
+   "box1_wages": "136,465.88",
+   "box2_fed_withholding": "14,018.79"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-008",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "BAYCARE INC",
+   "employer_ein": "32-4360099",
+   "box1_wages": "139,968.65",
+   "box2_fed_withholding": "16,231.91"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1_wages"
+ },
+ {
+  "doc_id": "W2-009",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "COASTLINE PROPERTIES LLC",
+   "employer_ein": "79-5397522",
+   "box1_wages": "66,454.46",
+   "box2_fed_withholding": "14,466.78"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-010",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "MERIDIAN HEALTH GROUP",
+   "employer_ein": "91-4461692",
+   "box1_wages": "138,661.68",
+   "box2_fed_withholding": "14,120.22"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-011",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "VANGUARD BROKERAGE",
+   "employer_ein": "93-2519985",
+   "box1_wages": "72,054.00",
+   "box2_fed_withholding": "19,705.41"
+  },
+  "degraded_field": "box2_fed_withholding",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-012",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "VANGUARD BROKERAGE",
+   "employer_ein": "93-5425676",
+   "box1_wages": "125,380.81",
+   "box2_fed_withholding": "11,576.51"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-013",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "GULFCOAST IMAGING PA",
+   "employer_ein": "48-5009064",
+   "box1_wages": "131,166.11",
+   "box2_fed_withholding": "14,609.82"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-014",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "FIFTH THIRD BANK",
+   "employer_ein": "42-5274281",
+   "box1_wages": "100,370.92",
+   "box2_fed_withholding": "16,526.90"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-015",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "BAYCARE INC",
+   "employer_ein": "70-2849501",
+   "box1_wages": "108,872.54",
+   "box2_fed_withholding": "10,879.05"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-016",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "FIFTH THIRD BANK",
+   "employer_ein": "48-7462981",
+   "box1_wages": "68,611.20",
+   "box2_fed_withholding": "12,059.58"
+  },
+  "degraded_field": "box2_fed_withholding",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-017",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "NAPLES COMMUNITY FOUNDATION",
+   "employer_ein": "66-5581926",
+   "box1_wages": "128,236.38",
+   "box2_fed_withholding": "11,402.46"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-018",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "NAPLES COMMUNITY FOUNDATION",
+   "employer_ein": "65-3056929",
+   "box1_wages": "92,749.44",
+   "box2_fed_withholding": "11,567.54"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-019",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "BAYCARE INC",
+   "employer_ein": "79-3820782",
+   "box1_wages": "79,948.24",
+   "box2_fed_withholding": "20,650.03"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "W2-020",
+  "doctype": "w2",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "employer_name": "BAYCARE INC",
+   "employer_ein": "96-5141638",
+   "box1_wages": "80,646.93",
+   "box2_fed_withholding": "21,288.67"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-001",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "71-4861942",
+   "box1_interest": "3,220.98"
+  },
+  "degraded_field": "box1_interest",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-002",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "30-8082607",
+   "box1_interest": "7,974.42"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-003",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "FIFTH THIRD BANK",
+   "payer_tin": "78-9621824",
+   "box1_interest": "4,260.24"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1_interest"
+ },
+ {
+  "doc_id": "1099INT-004",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "78-1532013",
+   "box1_interest": "8,085.84"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-005",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "MERIDIAN HEALTH GROUP",
+   "payer_tin": "63-2834310",
+   "box1_interest": "2,003.01"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-006",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "81-2153058",
+   "box1_interest": "2,336.44"
+  },
+  "degraded_field": "box1_interest",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-007",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "VANGUARD BROKERAGE",
+   "payer_tin": "77-6905750",
+   "box1_interest": "2,580.08"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-008",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "50-6262269",
+   "box1_interest": "8,153.48"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1_interest"
+ },
+ {
+  "doc_id": "1099INT-009",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "MERIDIAN HEALTH GROUP",
+   "payer_tin": "33-8222428",
+   "box1_interest": "6,603.21"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-010",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "80-2734958",
+   "box1_interest": "4,039.17"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-011",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "VANGUARD BROKERAGE",
+   "payer_tin": "64-2520112",
+   "box1_interest": "5,116.78"
+  },
+  "degraded_field": "box1_interest",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-012",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "MERIDIAN HEALTH GROUP",
+   "payer_tin": "55-2261805",
+   "box1_interest": "1,581.18"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-013",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "COASTLINE PROPERTIES LLC",
+   "payer_tin": "26-5643979",
+   "box1_interest": "2,959.33"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-014",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "NAPLES COMMUNITY FOUNDATION",
+   "payer_tin": "54-1752832",
+   "box1_interest": "2,965.85"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-015",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "42-2074998",
+   "box1_interest": "3,496.12"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-016",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "NAPLES COMMUNITY FOUNDATION",
+   "payer_tin": "56-9123802",
+   "box1_interest": "5,695.61"
+  },
+  "degraded_field": "box1_interest",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-017",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "11-1818913",
+   "box1_interest": "1,149.39"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-018",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "82-7104563",
+   "box1_interest": "5,087.17"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-019",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "NAPLES COMMUNITY FOUNDATION",
+   "payer_tin": "68-5643923",
+   "box1_interest": "1,492.35"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099INT-020",
+  "doctype": "1099int",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "81-8554599",
+   "box1_interest": "2,245.46"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-001",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "23-6662632",
+   "box1_nonemployee_comp": "47,022.08"
+  },
+  "degraded_field": "box1_nonemployee_comp",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-002",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "63-3090301",
+   "box1_nonemployee_comp": "13,953.35"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-003",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "COASTLINE PROPERTIES LLC",
+   "payer_tin": "45-2100121",
+   "box1_nonemployee_comp": "44,779.62"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1_nonemployee_comp"
+ },
+ {
+  "doc_id": "1099NEC-004",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "VANGUARD BROKERAGE",
+   "payer_tin": "43-7153524",
+   "box1_nonemployee_comp": "44,704.32"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-005",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "FIFTH THIRD BANK",
+   "payer_tin": "37-2036939",
+   "box1_nonemployee_comp": "46,453.15"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-006",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "51-6807379",
+   "box1_nonemployee_comp": "4,856.70"
+  },
+  "degraded_field": "box1_nonemployee_comp",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-007",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "MERIDIAN HEALTH GROUP",
+   "payer_tin": "60-9068708",
+   "box1_nonemployee_comp": "38,136.74"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-008",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "FIFTH THIRD BANK",
+   "payer_tin": "38-3338687",
+   "box1_nonemployee_comp": "30,878.30"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1_nonemployee_comp"
+ },
+ {
+  "doc_id": "1099NEC-009",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "VANGUARD BROKERAGE",
+   "payer_tin": "10-3963026",
+   "box1_nonemployee_comp": "4,240.08"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-010",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "MERIDIAN HEALTH GROUP",
+   "payer_tin": "83-1920831",
+   "box1_nonemployee_comp": "47,089.35"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-011",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "12-5810542",
+   "box1_nonemployee_comp": "1,714.25"
+  },
+  "degraded_field": "box1_nonemployee_comp",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-012",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "FIFTH THIRD BANK",
+   "payer_tin": "12-5028359",
+   "box1_nonemployee_comp": "23,821.58"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-013",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "FIFTH THIRD BANK",
+   "payer_tin": "10-2939234",
+   "box1_nonemployee_comp": "9,044.58"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-014",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "VANGUARD BROKERAGE",
+   "payer_tin": "71-2568147",
+   "box1_nonemployee_comp": "7,787.09"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-015",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "58-3380256",
+   "box1_nonemployee_comp": "16,824.95"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-016",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "69-2043562",
+   "box1_nonemployee_comp": "25,316.63"
+  },
+  "degraded_field": "box1_nonemployee_comp",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-017",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "BAYCARE INC",
+   "payer_tin": "34-6674946",
+   "box1_nonemployee_comp": "11,153.14"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-018",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "59-3744993",
+   "box1_nonemployee_comp": "29,687.68"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-019",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "NAPLES COMMUNITY FOUNDATION",
+   "payer_tin": "13-7176407",
+   "box1_nonemployee_comp": "30,102.33"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099NEC-020",
+  "doctype": "1099nec",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "19-1902013",
+   "box1_nonemployee_comp": "7,750.06"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-001",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "BAYCARE INC",
+   "payer_tin": "40-9808262",
+   "box1a_ordinary_div": "820.34",
+   "box2a_qualified_div": "381.13"
+  },
+  "degraded_field": "box2a_qualified_div",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-002",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "61-2516161",
+   "box1a_ordinary_div": "703.80",
+   "box2a_qualified_div": "451.14"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-003",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "NAPLES COMMUNITY FOUNDATION",
+   "payer_tin": "99-4352423",
+   "box1a_ordinary_div": "6,660.96",
+   "box2a_qualified_div": "3,550.24"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1a_ordinary_div"
+ },
+ {
+  "doc_id": "1099DIV-004",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "FIFTH THIRD BANK",
+   "payer_tin": "48-7661258",
+   "box1a_ordinary_div": "3,543.47",
+   "box2a_qualified_div": "3,279.06"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-005",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "FIFTH THIRD BANK",
+   "payer_tin": "73-4858279",
+   "box1a_ordinary_div": "201.42",
+   "box2a_qualified_div": "166.44"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-006",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "18-1712890",
+   "box1a_ordinary_div": "4,250.82",
+   "box2a_qualified_div": "3,964.87"
+  },
+  "degraded_field": "box2a_qualified_div",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-007",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "VANGUARD BROKERAGE",
+   "payer_tin": "59-8537020",
+   "box1a_ordinary_div": "3,093.80",
+   "box2a_qualified_div": "2,336.05"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-008",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "75-4728924",
+   "box1a_ordinary_div": "2,363.51",
+   "box2a_qualified_div": "1,389.46"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1a_ordinary_div"
+ },
+ {
+  "doc_id": "1099DIV-009",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "51-7282785",
+   "box1a_ordinary_div": "3,335.54",
+   "box2a_qualified_div": "3,253.91"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-010",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "BAYCARE INC",
+   "payer_tin": "33-7830464",
+   "box1a_ordinary_div": "7,913.79",
+   "box2a_qualified_div": "2,826.61"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-011",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "VANGUARD BROKERAGE",
+   "payer_tin": "28-2496505",
+   "box1a_ordinary_div": "2,767.93",
+   "box2a_qualified_div": "2,024.09"
+  },
+  "degraded_field": "box2a_qualified_div",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-012",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "NAPLES COMMUNITY FOUNDATION",
+   "payer_tin": "50-3051830",
+   "box1a_ordinary_div": "7,930.42",
+   "box2a_qualified_div": "5,688.47"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-013",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "BAYCARE INC",
+   "payer_tin": "79-3332485",
+   "box1a_ordinary_div": "2,398.26",
+   "box2a_qualified_div": "1,211.73"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-014",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "NAPLES COMMUNITY FOUNDATION",
+   "payer_tin": "90-1911071",
+   "box1a_ordinary_div": "1,405.89",
+   "box2a_qualified_div": "842.83"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-015",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "SUNSHINE HOLDINGS LP",
+   "payer_tin": "82-3767014",
+   "box1a_ordinary_div": "10,779.08",
+   "box2a_qualified_div": "10,711.15"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-016",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "COASTLINE PROPERTIES LLC",
+   "payer_tin": "18-4080022",
+   "box1a_ordinary_div": "8,751.80",
+   "box2a_qualified_div": "7,825.86"
+  },
+  "degraded_field": "box2a_qualified_div",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-017",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "VANGUARD BROKERAGE",
+   "payer_tin": "25-8506373",
+   "box1a_ordinary_div": "8,379.24",
+   "box2a_qualified_div": "6,920.28"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-018",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "47-9206887",
+   "box1a_ordinary_div": "8,205.06",
+   "box2a_qualified_div": "3,522.76"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-019",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "BAYCARE INC",
+   "payer_tin": "77-4289770",
+   "box1a_ordinary_div": "5,699.39",
+   "box2a_qualified_div": "5,215.06"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "1099DIV-020",
+  "doctype": "1099div",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "payer_name": "MERIDIAN HEALTH GROUP",
+   "payer_tin": "47-3937223",
+   "box1a_ordinary_div": "7,892.21",
+   "box2a_qualified_div": "7,577.97"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-001",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "GULFCOAST IMAGING PA",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "53,791.42",
+   "box19_distributions": "25,585.84"
+  },
+  "degraded_field": "box19_distributions",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-002",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "GULFCOAST IMAGING PA",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "-3,676.27",
+   "box19_distributions": "5,624.75"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-003",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "FIFTH THIRD BANK",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "23,259.63",
+   "box19_distributions": "10,399.34"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1_ordinary_income"
+ },
+ {
+  "doc_id": "K1-004",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "GULFCOAST IMAGING PA",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "18,539.80",
+   "box19_distributions": "2,540.54"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-005",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "COASTLINE PROPERTIES LLC",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "-7,869.98",
+   "box19_distributions": "22,455.22"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-006",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "FIFTH THIRD BANK",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "30,069.81",
+   "box19_distributions": "5,673.14"
+  },
+  "degraded_field": "box19_distributions",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-007",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "MERIDIAN HEALTH GROUP",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "51,192.59",
+   "box19_distributions": "2,850.60"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-008",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "BAYCARE INC",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "-4,558.28",
+   "box19_distributions": "25,773.73"
+  },
+  "degraded_field": null,
+  "corrupted_field": "box1_ordinary_income"
+ },
+ {
+  "doc_id": "K1-009",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "VANGUARD BROKERAGE",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "29,753.93",
+   "box19_distributions": "11,515.02"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-010",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "VANGUARD BROKERAGE",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "14,487.29",
+   "box19_distributions": "14,481.59"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-011",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "BAYCARE INC",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "44,307.22",
+   "box19_distributions": "14,775.34"
+  },
+  "degraded_field": "box19_distributions",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-012",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "MERIDIAN HEALTH GROUP",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "59,861.71",
+   "box19_distributions": "3,705.74"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-013",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "SUNSHINE HOLDINGS LP",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "14,566.21",
+   "box19_distributions": "24,873.28"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-014",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "NAPLES COMMUNITY FOUNDATION",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "27,795.89",
+   "box19_distributions": "24,537.09"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-015",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "GULFCOAST IMAGING PA",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "52,419.85",
+   "box19_distributions": "18,379.64"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-016",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "FIFTH THIRD BANK",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "37,655.04",
+   "box19_distributions": "24,596.55"
+  },
+  "degraded_field": "box19_distributions",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-017",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "BAYCARE INC",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "55,213.66",
+   "box19_distributions": "16,291.54"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-018",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "GULFCOAST IMAGING PA",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "6,257.63",
+   "box19_distributions": "537.27"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-019",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "NAPLES COMMUNITY FOUNDATION",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "3,549.94",
+   "box19_distributions": "3,626.08"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "K1-020",
+  "doctype": "k1",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "partnership_name": "VANGUARD BROKERAGE",
+   "partner_name": "SAMPLE TAXPAYER",
+   "box1_ordinary_income": "38,789.03",
+   "box19_distributions": "22,681.58"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-001",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "VANGUARD BROKERAGE",
+   "org_ein": "56-3886445",
+   "gift_amount": "2,686.83",
+   "gift_date": "05/20/2026"
+  },
+  "degraded_field": "gift_date",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-002",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "NAPLES COMMUNITY FOUNDATION",
+   "org_ein": "24-2665378",
+   "gift_amount": "4,472.03",
+   "gift_date": "10/13/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-003",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "NAPLES COMMUNITY FOUNDATION",
+   "org_ein": "20-2117771",
+   "gift_amount": "1,778.24",
+   "gift_date": "04/16/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": "gift_amount"
+ },
+ {
+  "doc_id": "CHARITY-004",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "COASTLINE PROPERTIES LLC",
+   "org_ein": "65-2275604",
+   "gift_amount": "3,190.38",
+   "gift_date": "04/18/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-005",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "SUNSHINE HOLDINGS LP",
+   "org_ein": "31-6288691",
+   "gift_amount": "623.11",
+   "gift_date": "10/06/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-006",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "GULFCOAST IMAGING PA",
+   "org_ein": "84-9476645",
+   "gift_amount": "3,898.99",
+   "gift_date": "06/12/2026"
+  },
+  "degraded_field": "gift_date",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-007",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "VANGUARD BROKERAGE",
+   "org_ein": "70-5993844",
+   "gift_amount": "132.17",
+   "gift_date": "03/10/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-008",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "BAYCARE INC",
+   "org_ein": "45-7614445",
+   "gift_amount": "3,317.94",
+   "gift_date": "10/05/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": "gift_amount"
+ },
+ {
+  "doc_id": "CHARITY-009",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "SUNSHINE HOLDINGS LP",
+   "org_ein": "53-5997524",
+   "gift_amount": "4,164.29",
+   "gift_date": "07/12/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-010",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "MERIDIAN HEALTH GROUP",
+   "org_ein": "32-8586054",
+   "gift_amount": "510.31",
+   "gift_date": "12/23/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-011",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "FIFTH THIRD BANK",
+   "org_ein": "10-5381728",
+   "gift_amount": "2,071.77",
+   "gift_date": "01/25/2026"
+  },
+  "degraded_field": "gift_date",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-012",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "NAPLES COMMUNITY FOUNDATION",
+   "org_ein": "43-9058438",
+   "gift_amount": "1,594.11",
+   "gift_date": "06/08/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-013",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "MERIDIAN HEALTH GROUP",
+   "org_ein": "51-5217539",
+   "gift_amount": "493.82",
+   "gift_date": "05/22/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-014",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "COASTLINE PROPERTIES LLC",
+   "org_ein": "38-7545524",
+   "gift_amount": "932.70",
+   "gift_date": "02/16/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-015",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "VANGUARD BROKERAGE",
+   "org_ein": "19-4920572",
+   "gift_amount": "2,405.92",
+   "gift_date": "03/25/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-016",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "NAPLES COMMUNITY FOUNDATION",
+   "org_ein": "77-3440670",
+   "gift_amount": "3,671.78",
+   "gift_date": "11/23/2026"
+  },
+  "degraded_field": "gift_date",
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-017",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "COASTLINE PROPERTIES LLC",
+   "org_ein": "88-7327385",
+   "gift_amount": "561.09",
+   "gift_date": "11/05/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-018",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "GULFCOAST IMAGING PA",
+   "org_ein": "23-9721761",
+   "gift_amount": "2,081.16",
+   "gift_date": "08/08/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-019",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "SUNSHINE HOLDINGS LP",
+   "org_ein": "77-5547996",
+   "gift_amount": "262.46",
+   "gift_date": "02/14/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "CHARITY-020",
+  "doctype": "charity",
+  "client": "SAMPLE TAXPAYER",
+  "year": 2026,
+  "fields": {
+   "org_name": "NAPLES COMMUNITY FOUNDATION",
+   "org_ein": "59-3661193",
+   "gift_amount": "3,156.71",
+   "gift_date": "06/05/2026"
+  },
+  "degraded_field": null,
+  "corrupted_field": null
+ },
+ {
+  "doc_id": "FOREIGN-W2-1",
+  "doctype": "w2",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "employer_name": "GULFCOAST IMAGING PA",
+   "employer_ein": "39-6984797",
+   "box1_wages": "89,247.88",
+   "box2_fed_withholding": "14,984.92"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-W2-2",
+  "doctype": "w2",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "employer_name": "NAPLES COMMUNITY FOUNDATION",
+   "employer_ein": "23-7839225",
+   "box1_wages": "86,187.44",
+   "box2_fed_withholding": "12,841.42"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-1099INT-1",
+  "doctype": "1099int",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "payer_name": "MERIDIAN HEALTH GROUP",
+   "payer_tin": "37-2193975",
+   "box1_interest": "8,634.24"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-1099INT-2",
+  "doctype": "1099int",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "payer_name": "FIFTH THIRD BANK",
+   "payer_tin": "56-4250755",
+   "box1_interest": "7,484.97"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-1099NEC-1",
+  "doctype": "1099nec",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "payer_name": "COASTLINE PROPERTIES LLC",
+   "payer_tin": "91-7235329",
+   "box1_nonemployee_comp": "36,797.61"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-1099NEC-2",
+  "doctype": "1099nec",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "payer_name": "GULFCOAST IMAGING PA",
+   "payer_tin": "77-5662650",
+   "box1_nonemployee_comp": "31,706.30"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-1099DIV-1",
+  "doctype": "1099div",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "payer_name": "FIFTH THIRD BANK",
+   "payer_tin": "94-2483212",
+   "box1a_ordinary_div": "2,491.34",
+   "box2a_qualified_div": "1,714.42"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-1099DIV-2",
+  "doctype": "1099div",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "payer_name": "COASTLINE PROPERTIES LLC",
+   "payer_tin": "58-6531503",
+   "box1a_ordinary_div": "6,431.89",
+   "box2a_qualified_div": "2,859.08"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-K1-1",
+  "doctype": "k1",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "partnership_name": "FIFTH THIRD BANK",
+   "partner_name": "OTHER TAXPAYER",
+   "box1_ordinary_income": "43,419.54",
+   "box19_distributions": "19,353.77"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-K1-2",
+  "doctype": "k1",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "partnership_name": "GULFCOAST IMAGING PA",
+   "partner_name": "OTHER TAXPAYER",
+   "box1_ordinary_income": "18,814.36",
+   "box19_distributions": "27,864.80"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-CHARITY-1",
+  "doctype": "charity",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "org_name": "FIFTH THIRD BANK",
+   "org_ein": "85-5572206",
+   "gift_amount": "1,330.05",
+   "gift_date": "09/11/2025"
+  },
+  "degraded_field": null,
+  "foreign": true
+ },
+ {
+  "doc_id": "FOREIGN-CHARITY-2",
+  "doctype": "charity",
+  "client": "OTHER TAXPAYER",
+  "year": 2025,
+  "fields": {
+   "org_name": "NAPLES COMMUNITY FOUNDATION",
+   "org_ein": "99-7022225",
+   "gift_amount": "3,493.62",
+   "gift_date": "02/06/2025"
+  },
+  "degraded_field": null,
+  "foreign": true
+ }
+]

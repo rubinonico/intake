@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntakeDesk — documents in, workplan out</title>
+<style>
+  :root { --ink:#17181a; --muted:#5d6066; --line:#dcd8d2; --bg:#fbfaf8;
+          --ok:#1c6b3f; --warn:#8a4b00; --accent:#7a1f2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.6 Georgia,'Times New Roman',serif; }
+  main { max-width:1040px; margin:0 auto; padding:48px 24px 72px; }
+  h1 { font-size:2.1rem; margin:0 0 .3rem; letter-spacing:-.015em; }
+  .lede { font-size:1.12rem; color:var(--muted); max-width:64ch; margin:0 0 1.8rem; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:10px;
+            margin:0 0 2.2rem; }
+  .tile { background:#fff; border:1px solid var(--line); padding:12px 14px; }
+  .tile b { display:block; font-size:1.5rem; font-family:ui-monospace,Consolas,monospace; }
+  .tile span { color:var(--muted); font-size:.78rem; text-transform:uppercase;
+                letter-spacing:.06em; }
+  h2 { font-size:1.2rem; margin:2.4rem 0 .3rem; color:var(--accent); }
+  .sub { color:var(--muted); font-size:.9rem; margin:.1rem 0 1rem; }
+  .cols { display:grid; grid-template-columns:minmax(280px,1fr) minmax(320px,1.15fr); gap:22px;
+           align-items:start; }
+  @media (max-width:820px) { .cols { grid-template-columns:1fr; } }
+  .grid { display:grid; gap:10px; }
+  .card { background:#fff; border:1px solid var(--line); padding:12px 14px; }
+  .card.warn { border-left:3px solid var(--warn); }
+  .card header { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .card h4 { margin:0; font-size:.95rem; }
+  .card .meta { margin:.35rem 0; font-size:.8rem; color:var(--muted); }
+  .card table { width:100%; border-collapse:collapse; font-size:.78rem; }
+  .card td { border-top:1px solid var(--line); padding:3px 0; }
+  .card td.num { text-align:right; font-family:ui-monospace,Consolas,monospace; }
+  .pill { font-size:.66rem; text-transform:uppercase; letter-spacing:.07em; padding:1px 7px;
+           border:1px solid currentColor; white-space:nowrap; }
+  .pill.ok { color:var(--ok); } .pill.warn { color:var(--warn); }
+  .memo { background:#fff; border:1px solid var(--line); padding:6px 20px 18px; }
+  .memo h3 { font-size:.82rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted);
+              margin:1.3rem 0 .4rem; }
+  .memo ul { margin:.2rem 0 .8rem; padding-left:1.1rem; }
+  .memo li { margin:.15rem 0; font-size:.9rem; }
+  .memo li.sub { font-size:.8rem; color:var(--muted); list-style:none; margin-left:-.4rem; }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; background:#f1eee8;
+          padding:1px 4px; }
+  .note { border-left:3px solid var(--warn); padding:.3rem 0 .3rem 14px; color:var(--muted);
+           font-size:.92rem; }
+  footer { margin-top:2.6rem; border-top:1px solid var(--line); padding-top:12px;
+            font-size:.82rem; color:var(--muted); }
+</style></head><body><main>
+
+<h1>IntakeDesk</h1>
+<p class="lede">Drop in a client's tax documents. Each one comes back identified, filed, and
+either cleared or set aside for a human — then the same run lists which tax positions apply,
+which need one more fact, and which are ruled out.</p>
+
+<div class="tiles">
+  <div class="tile"><b>8</b><span>documents</span></div>
+  <div class="tile"><b>7</b><span>filed automatically</span></div>
+  <div class="tile"><b>1</b><span>needs a human</span></div>
+  <div class="tile"><b>2</b><span>positions apply</span></div>
+  <div class="tile"><b>12</b><span>questions to ask</span></div>
+  <div class="tile"><b>1</b><span>ruled out</span></div>
+</div>
+
+<div class="cols">
+  <section>
+    <h2>The document pile</h2>
+    <p class="sub">Every figure either points at a document or is refused. Nothing is invented.</p>
+    <div class="grid">
+        <article class="card ok">
+          <header><h4>1099DIV-002</h4><span class="pill ok">Filed</span></header>
+          <p class="meta">1099-DIV dividends ·
+             the document&#x27;s own text</p>
+          <p class="meta">Filed under <code>Income:Dividends</code> ·
+             sure <strong>99%</strong></p>
+          <table><tr><td>payer tin</td><td class='num'>61-2516161</td></tr><tr><td>payer name</td><td class='num'>SUNSHINE HOLDINGS LP</td></tr><tr><td>box2a qualified div</td><td class='num'>451.14</td></tr><tr><td>box1a ordinary div</td><td class='num'>703.80</td></tr></table>
+        </article>
+        <article class="card ok">
+          <header><h4>1099INT-002</h4><span class="pill ok">Filed</span></header>
+          <p class="meta">1099-INT interest ·
+             the document&#x27;s own text</p>
+          <p class="meta">Filed under <code>Income:Interest</code> ·
+             sure <strong>99%</strong></p>
+          <table><tr><td>payer tin</td><td class='num'>30-8082607</td></tr><tr><td>payer name</td><td class='num'>GULFCOAST IMAGING PA</td></tr><tr><td>box1 interest</td><td class='num'>7,974.42</td></tr></table>
+        </article>
+        <article class="card ok">
+          <header><h4>1099NEC-002</h4><span class="pill ok">Filed</span></header>
+          <p class="meta">1099-NEC contractor pay ·
+             the document&#x27;s own text</p>
+          <p class="meta">Filed under <code>Income:SelfEmployment</code> ·
+             sure <strong>99%</strong></p>
+          <table><tr><td>payer tin</td><td class='num'>63-3090301</td></tr><tr><td>payer name</td><td class='num'>GULFCOAST IMAGING PA</td></tr><tr><td>box1 nonemployee comp</td><td class='num'>13,953.35</td></tr></table>
+        </article>
+        <article class="card ok">
+          <header><h4>CHARITY-002</h4><span class="pill ok">Filed</span></header>
+          <p class="meta">Charitable receipt ·
+             the document&#x27;s own text</p>
+          <p class="meta">Filed under <code>Schedule A:Gifts</code> ·
+             sure <strong>99%</strong></p>
+          <table><tr><td>org name</td><td class='num'>NAPLES COMMUNITY FOUNDATION</td></tr><tr><td>org ein</td><td class='num'>24-2665378</td></tr><tr><td>gift date</td><td class='num'>10/13/2026</td></tr><tr><td>gift amount</td><td class='num'>4,472.03</td></tr></table>
+        </article>
+        <article class="card ok">
+          <header><h4>K1-002</h4><span class="pill ok">Filed</span></header>
+          <p class="meta">K-1 partnership income ·
+             the document&#x27;s own text</p>
+          <p class="meta">Filed under <code>Income:Partnership</code> ·
+             sure <strong>99%</strong></p>
+          <table><tr><td>partnership name</td><td class='num'>GULFCOAST IMAGING PA</td></tr><tr><td>partner name</td><td class='num'>SAMPLE TAXPAYER</td></tr><tr><td>box1 ordinary income</td><td class='num'>-3,676.27</td></tr><tr><td>box19 distributions</td><td class='num'>5,624.75</td></tr></table>
+        </article>
+        <article class="card ok">
+          <header><h4>scanned-W2-003</h4><span class="pill ok">Filed</span></header>
+          <p class="meta">W-2 wage statement ·
+             a scanned image, read by OCR</p>
+          <p class="meta">Filed under <code>Income:Wages</code> ·
+             sure <strong>99%</strong></p>
+          <table><tr><td>employer name</td><td class='num'>COASTLINEPROPERTIESLLC</td></tr><tr><td>employer ein</td><td class='num'>88-1557975</td></tr><tr><td>box2 fed withholding</td><td class='num'>9,036.99</td></tr><tr><td>box1 wages</td><td class='num'>151,839.52</td></tr></table>
+        </article>
+        <article class="card warn">
+          <header><h4>W2-001-unreadable</h4><span class="pill warn">Needs a human</span></header>
+          <p class="meta">W-2 wage statement ·
+             the document&#x27;s own text</p>
+          <p class="meta">Filed under <code>Income:Wages</code> ·
+             sure <strong>60%</strong></p>
+          <table><tr><td>employer name</td><td class='num'>COASTLINE PROPERTIES LLC</td></tr><tr><td>employer ein</td><td class='num'>49-6740419</td></tr><tr><td>box2 fed withholding</td><td class='num'><em>could not read</em></td></tr><tr><td>box1 wages</td><td class='num'>57,473.04</td></tr></table>
+        </article>
+        <article class="card ok">
+          <header><h4>W2-002</h4><span class="pill ok">Filed</span></header>
+          <p class="meta">W-2 wage statement ·
+             the document&#x27;s own text</p>
+          <p class="meta">Filed under <code>Income:Wages</code> ·
+             sure <strong>99%</strong></p>
+          <table><tr><td>employer name</td><td class='num'>COASTLINE PROPERTIES LLC</td></tr><tr><td>employer ein</td><td class='num'>48-2023719</td></tr><tr><td>box2 fed withholding</td><td class='num'>3,823.15</td></tr><tr><td>box1 wages</td><td class='num'>133,403.70</td></tr></table>
+        </article></div>
+  </section>
+  <section>
+    <h2>The workplan</h2>
+    <p class="sub">Quoted from a pinned 2026 source; figures are not computed here.</p>
+    <div class="memo"><h2>Workplan</h2>
+<p>Documents supplied: 8 · resolved: 7 · in the review pile: 1</p>
+<h3>What the documents carry</h3>
+<p>_read = taken from a field · inferred = a named rule over a document · supplied = a human typed it_</p>
+<ul>
+<li><strong>charitable</strong> = 4,472.03 <em>(read)</em></li>
+<li class='sub'>from CHARITY-002</li>
+<li><strong>dividends</strong> = 703.8 <em>(read)</em></li>
+<li class='sub'>from 1099DIV-002</li>
+<li><strong>earned_income</strong> = 285,243.22 <em>(read)</em></li>
+<li class='sub'>from W2-002, scanned-W2-003</li>
+<li><strong>fed_withholding</strong> = 12,860.14 <em>(read)</em></li>
+<li class='sub'>from W2-002, scanned-W2-003</li>
+<li><strong>gross_receipts</strong> = 304,199 <em>(inferred)</em></li>
+<li class='sub'>from inferred: wages + business + interest + dividends</li>
+<li><strong>has_taxable_brokerage</strong> = 1 <em>(inferred)</em></li>
+<li class='sub'>from 1099DIV-002 (brokerage account present), 1099INT-002 (brokerage account present)</li>
+<li><strong>interest</strong> = 7,974.42 <em>(read)</em></li>
+<li class='sub'>from 1099INT-002</li>
+<li><strong>is_owner</strong> = 1 <em>(inferred)</em></li>
+<li class='sub'>from K1-002 (K-1 present)</li>
+<li><strong>net_business_profit</strong> = 10,277.08 <em>(read)</em></li>
+<li class='sub'>from 1099NEC-002, K1-002</li>
+<li><strong>self_employed</strong> = 1 <em>(inferred)</em></li>
+<li class='sub'>from 1099NEC-002 (1099-NEC present)</li>
+<li><strong>w2_employee</strong> = 1 <em>(inferred)</em></li>
+<li class='sub'>from W2-002 (W-2 present), scanned-W2-003 (W-2 present)</li>
+</ul>
+<p><strong>Coverage:</strong> 15 of 405 strategies are machine-evaluated here (390 are stored and browsable, not evaluated).</p>
+<h3>Applies (2)</h3>
+<ul>
+<li><strong>SEP IRA</strong> — $72,000 a year, or 25% of pay if less · IRC 408(k)</li>
+<li class='sub'>business profit to fund it</li>
+<li class='sub'>figure quoted from the 2026 source; confirm currency before relying on it</li>
+<li><strong>QBI deduction (199A)</strong> — 20% deduction on business income · IRC 199A</li>
+<li class='sub'>pass-through profit</li>
+<li class='sub'>figure quoted from the 2026 source; confirm currency before relying on it</li>
+</ul>
+<h3>Needs one fact first (12)</h3>
+<ul>
+<li><strong>Traditional 401(k), 403(b) or 457(b)</strong> — $24,500 deferral · IRC 401(k); 402(g); 403(b); 457(b)</li>
+<li class='sub'>need [&#x27;plan_at_work&#x27;]</li>
+<li><strong>Roth IRA</strong> — $7,500 into tax-free growth · IRC 408A</li>
+<li class='sub'>need [&#x27;magi&#x27;, &#x27;filing_status&#x27;]</li>
+<li><strong>Backdoor Roth IRA</strong> — $7,500 into tax-free growth · IRC 408A; 408(d)(2)</li>
+<li class='sub'>need [&#x27;magi&#x27;, &#x27;traditional_ira_balance&#x27;, &#x27;filing_status&#x27;]</li>
+<li><strong>Roth conversions in low-income years</strong> — Lower rate on what you convert · IRC 408A(d)(3)</li>
+<li class='sub'>need [&#x27;magi&#x27;, &#x27;traditional_ira_balance&#x27;]</li>
+<li><strong>Solo 401(k)</strong> — $72,000 a year, before catch-ups · IRC 401(k); 415(c)</li>
+<li class='sub'>need [&#x27;employees&#x27;]</li>
+<li><strong>HSA through payroll</strong> — $8,750 family HSA limit · IRC 223; 125</li>
+<li class='sub'>need [&#x27;has_hsa_eligible_plan&#x27;]</li>
+<li><strong>529 plan</strong> — Tax-free growth for education · IRC 529</li>
+<li class='sub'>need [&#x27;children_under_17&#x27;]</li>
+<li><strong>Child tax credit and other-dependent credit</strong> — $2,200 credit per child · IRC 24</li>
+<li class='sub'>need [&#x27;children_under_17&#x27;, &#x27;magi&#x27;]</li>
+<li><strong>S corp election</strong> — Less payroll tax on profit above your salary · IRC 1361-; 1362; 1402(a)(2)</li>
+<li class='sub'>need [&#x27;employees&#x27;]</li>
+<li><strong>Home office deduction on Schedule C</strong> — $1,500 simplified deduction a year · IRC 280A(c)</li>
+<li class='sub'>need [&#x27;has_exclusive_use_space&#x27;]</li>
+<li><strong>Tax-loss harvesting</strong> — $3,000 of losses against income a year · IRC 1211; 1212; 1091</li>
+<li class='sub'>need [&#x27;has_unrealized_losses&#x27;]</li>
+<li><strong>Real estate professional status</strong> — Rental losses against other income · IRC 469(c)(7)</li>
+<li class='sub'>need [&#x27;rental_count&#x27;, &#x27;real_estate_hours&#x27;]</li>
+</ul>
+<h3>Ruled out (1)</h3>
+<ul>
+<li>Estimated tax safe harbor — already withheld 12,860.14 — safe harbor is satisfied</li>
+</ul>
+<hr>
+<p>Education, not advice. Every &#x27;needs one fact&#x27; line is a question for the client, not a gap for the model to fill.</p></div>
+  </section>
+</div>
+
+<h2>What it will not do</h2>
+<p class="note">If a number is wrong but looks normal — two digits swapped — this tool cannot
+tell, because the document agrees with itself. Twelve test documents were built that way and it
+caught none of them. Catching that needs verification against an independent source: the payroll
+register, the 941, an IRS transcript, or the prior-year return. That control is designed and not
+built. Full measurements, including this failure, are in RESULTS.md.</p>
+
+<footer>Synthetic documents only — no real taxpayer data. Education, not advice.
+Generated by <code>python run_demo.py</code>; every number on this page came from that run.</footer>
+</main></body></html>

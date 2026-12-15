@@ -1,0 +1,20 @@
+{
+  "filing_status": "mfj",
+  "age": 34,
+  "earned_income": 95000,
+  "magi": 105000,
+  "w2_employee": true,
+  "plan_at_work": true,
+  "has_hsa_eligible_plan": false,
+  "fed_withholding": 14200,
+  "self_employed": false,
+  "net_business_profit": 0,
+  "employees": 0,
+  "is_owner": false,
+  "children_under_17": 2,
+  "rental_count": 0,
+  "has_taxable_brokerage": true,
+  "has_unrealized_losses": false,
+  "has_exclusive_use_space": false,
+  "traditional_ira_balance": 0
+}

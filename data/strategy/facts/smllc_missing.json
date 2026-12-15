@@ -1,0 +1,14 @@
+{
+  "filing_status": "single",
+  "age": 41,
+  "earned_income": 0,
+  "magi": 210000,
+  "w2_employee": false,
+  "self_employed": true,
+  "is_owner": true,
+  "net_business_profit": 210000,
+  "employees": 0,
+  "children_under_17": 0,
+  "rental_count": 1,
+  "has_taxable_brokerage": true
+}

@@ -1,0 +1,52 @@
+"""python run_demo.py
+
+One command, offline, ~10 seconds. Runs the sample documents through the pipeline, builds the
+workplan, and regenerates docs/index.html. Writes only into build/ and docs/.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from intakedesk import config, plan, render_demo, triage  # noqa: E402
+
+
+def main():
+    if not config.STORE.exists():
+        sys.exit(f"missing strategy store: {config.STORE}")
+    config.BUILD.mkdir(exist_ok=True)
+
+    files = sorted(config.SAMPLE.glob("*.pdf"))
+    if not files:
+        sys.exit(f"no sample documents in {config.SAMPLE}")
+
+    decisions = config.BUILD / "decisions.jsonl"
+    recs = []
+    with open(decisions, "w", encoding="utf-8") as fh:
+        for f in files:
+            rec = triage.decide(f)
+            recs.append(rec)
+            fh.write(json.dumps(rec) + "\n")
+
+    review = [r for r in recs if r["review"]]
+    # an unreadable field must come back empty; the corpus writes XXXX.XX on the page
+    invented = [f"{r['doc_id']}.{k}" for r in recs
+                for k, v in (r.get("fields") or {}).items()
+                if v is not None and "XXXX" in str(v)]
+    print(f"{len(recs)} documents · {len(recs) - len(review)} filed · {len(review)} needs a human")
+    assert not invented, f"a value was invented on {invented}"
+
+    memo_path = config.BUILD / "client_memo.md"
+    text, buckets, facts, n = plan.build(decisions, memo_path)
+    print(f"facts {len(facts)} · applies {len(buckets['applies'])} · "
+          f"needs a fact {len(buckets['unknown'])} · ruled out {len(buckets['ruled_out'])}")
+
+    page = render_demo.build(decisions, memo_path, config.DOCS / "index.html")
+    print(f"page: {page.relative_to(ROOT)}")
+    print("PASS")
+
+
+if __name__ == "__main__":
+    main()

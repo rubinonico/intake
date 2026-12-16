@@ -230,7 +230,7 @@ after on this same 30.
 
 | Gate | Command | Result |
 |---|---|---|
-| G2 own documents, Windows | `python fresh_clone_check.py` | clone 0.5 s, venv 7.9 s, `pip install` 34.8 s, `run_demo.py` 5.4 s, `PASS`. A fresh clone of HEAD in a temp directory, no cache, no `.venv`. |
+| G2 own documents, Windows | `python fresh_clone_check.py --verify` | clone 0.6 s, venv 7.7 s, `pip install` 30.3 s, `run_demo.py` 4.9 s, `verify.py` 21.5 s, both `PASS`. A clone of HEAD in a temp directory, no cache, no `.venv`, nothing on disk that was not committed. |
 | G2 own documents, other OS | `.github/workflows/verify.yml` | **not run.** No WSL and no Docker on this machine. The workflow exists and has never executed. |
 | G3 reproducibility | `python verify.py` | exit 0 on a clean tree. `field_exact_match_all` 0.9318 changed to 0.9418 gives exit 1 naming `build/metrics.json` and `docs/index.html`. |
 | G4 honesty | `verify.py` and `tests/` | every figure in the page's results section exists in a `build/*.json`; all three corpora named with their sample sizes. |
@@ -238,10 +238,22 @@ after on this same 30.
 | T6 no horizontal scroll | a real browser at a 390 px and a 360 px viewport | `scrollWidth == clientWidth` at both widths, 0 px overflow, no element past the right edge. |
 | T6 focus rings | static check of the generated page | **none existed.** `:focus-visible` appeared zero times before this pass; one rule added. |
 
-**The fresh-clone test earned its place immediately.** Its first run failed to install at all:
-`requirements.txt` pinned `rapidocr-onnxruntime>=1.3` and 1.2.3 is the newest release on PyPI. The
-working `.venv` had 1.2.3 already and pip never re-resolved it, so nothing in this repository had
-ever noticed. That is the class of defect only a clean machine finds.
+**The fresh-clone test earned its place four times.** Each of these was green on this machine and
+red on a clean one:
+
+1. `requirements.txt` pinned `rapidocr-onnxruntime>=1.3` and 1.2.3 is the newest release on PyPI, so
+   a clean venv could not install at all. The working `.venv` had 1.2.3 already and pip never
+   re-resolved it.
+2. `build/` was ignored wholesale, so a clone had no `kaggle_w2.json` and no `external_irs.json`.
+   Those cannot be rebuilt offline, so the page lost two of its three corpora and the honesty test
+   failed. The six JSON artefacts are now committed, 33 KB in total.
+3. The honesty check had been **passing for the wrong reason**: a 12 KB scrap file left in `build/`
+   from an earlier probe conserved the numbers. With it moved aside, the page's quoted contribution
+   limits and IRC sections (24,500 / 401 / 403 / 457 / 7,500 / 8,750) had no artefact behind them.
+   The check now reads the pinned strategy store as well as `build/*.json`, and passes with the
+   junk removed.
+4. `verify.py` ran the suite before generating `data/corpus`, so on a clean checkout the endpoint's
+   "the bundled corpus runs" test returned 500. The corpus is now built first.
 
 **What T6 does not have.** No Lighthouse score. Nothing here could run it, and a number that was not
 produced by a tool is worse than a blank, so the accessibility gate is recorded as partially

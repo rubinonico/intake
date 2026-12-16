@@ -173,13 +173,29 @@ def _numbers(obj, out):
 
 
 def artefact_numbers():
-    """Every number that appears in any build/*.json, plus the percent forms the page prints."""
+    """Every number that appears in any build/*.json, the pinned strategy store, and their percent forms.
+
+    Two artefacts of record, not one. The page's measured figures come from `build/*.json`; the
+    contribution limits and IRC section numbers it quotes inside a strategy line come from
+    `data/strategy/tax_strategies.sqlite`, which is pinned with a sha256 in its MANIFEST. A number
+    that is in neither is still a finding.
+    """
     out = set()
     for p in sorted(BUILD.glob("*.json")):
         try:
             _numbers(read_json(p), out)
         except Exception:
             continue
+    try:
+        import sqlite3
+        con = sqlite3.connect(config.STORE)
+        try:
+            for row in con.execute("SELECT * FROM strategies"):
+                _numbers(" ".join(str(v) for v in row if v is not None), out)
+        finally:
+            con.close()
+    except Exception:
+        pass
     for v in list(out):
         out.add(round(v * 100, 4))          # 0.9318 also prints as 93.2
         out.add(round(v * 100, 1))

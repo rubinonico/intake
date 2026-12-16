@@ -69,6 +69,20 @@ def main():
         print(f"python run_demo.py    ok  {dt:5.1f}s")
         for line in r.stdout.strip().splitlines():
             print(f"    {line}")
+
+        if "--verify" in sys.argv:
+            # the real gate: everything CI will run, in the clone, with no cache and no artefacts
+            # that were not committed
+            r, dt = run([str(py), "verify.py"], cwd=dest, timeout=900)
+            if r.returncode:
+                print("FAIL verify.py in the clone:")
+                print((r.stdout or "") + (r.stderr or ""))
+                return 1
+            tail = [l for l in r.stdout.splitlines() if "FAIL" in l or "PASS every" in l]
+            print(f"python verify.py      ok  {dt:5.1f}s")
+            for line in tail:
+                print(f"    {line}")
+
         print("\nPASS a fresh clone installs and runs from committed files alone")
         return 0
     finally:

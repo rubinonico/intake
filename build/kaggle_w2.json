@@ -1,0 +1,1502 @@
+{
+ "corpus": "kaggle mcvishnu1/fake-w2-us-tax-form-dataset",
+ "documents": 30,
+ "classified_w2": 15,
+ "all_four_fields": 5,
+ "per_field": {
+  "employer_name": 8,
+  "employer_ein": 8,
+  "box1_wages": 6,
+  "box2_fed_withholding": 7
+ },
+ "by_noise": {
+  "brighten": {
+   "n": 15,
+   "all_four": 4
+  },
+  "crop": {
+   "n": 17,
+   "all_four": 3
+  },
+  "darken": {
+   "n": 14,
+   "all_four": 3
+  },
+  "flare": {
+   "n": 13,
+   "all_four": 0
+  },
+  "gravel": {
+   "n": 15,
+   "all_four": 3
+  },
+  "rain": {
+   "n": 14,
+   "all_four": 2
+  },
+  "shadow": {
+   "n": 18,
+   "all_four": 0
+  },
+  "edge_blur": {
+   "n": 18,
+   "all_four": 2
+  },
+  "fog": {
+   "n": 14,
+   "all_four": 2
+  }
+ },
+ "geometry": {
+  "employer_name": {
+   "label_box": 15,
+   "value_box": 15,
+   "correct": 8
+  },
+  "employer_ein": {
+   "label_box": 15,
+   "value_box": 8,
+   "correct": 8
+  },
+  "box1_wages": {
+   "label_box": 16,
+   "value_box": 16,
+   "correct": 6
+  },
+  "box2_fed_withholding": {
+   "label_box": 15,
+   "value_box": 15,
+   "correct": 7
+  }
+ },
+ "rows": [
+  {
+   "file": "W2_XL_input_noisy_1062",
+   "noise": [
+    "brighten",
+    "crop"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": true,
+    "employer_ein": true,
+    "box1_wages": false,
+    "box2_fed_withholding": true
+   },
+   "boxes": 184,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "Parker, Lyons and Braun LLC",
+    "employer_ein": "31-3986681",
+    "box1_wages": "253292.13",
+    "box2_fed_withholding": "69345.52"
+   },
+   "truth": {
+    "employer_name": "Parker, Lyons and Braun LLC",
+    "employer_ein": "31-3986681",
+    "box1_wages": 195795.2,
+    "box2_fed_withholding": 69345.52
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1097",
+   "noise": [
+    "brighten",
+    "darken",
+    "flare",
+    "gravel",
+    "rain",
+    "shadow"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 78,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Thomas, Johnson and Garza PLC",
+    "employer_ein": "10-2340022",
+    "box1_wages": 150442.84,
+    "box2_fed_withholding": 51162.62
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1098",
+   "noise": [
+    "crop",
+    "edge_blur",
+    "flare",
+    "gravel"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 7,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Beasley, Castro and Mcmahon LLC",
+    "employer_ein": "11-0718699",
+    "box1_wages": 117490.24,
+    "box2_fed_withholding": 28446.89
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1138",
+   "noise": [
+    "brighten",
+    "darken",
+    "edge_blur",
+    "flare",
+    "rain"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 3,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Johnson, Fletcher and Rose and Sons",
+    "employer_ein": "57-6893888",
+    "box1_wages": 89369.6,
+    "box2_fed_withholding": 22828.31
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1440",
+   "noise": [
+    "brighten",
+    "crop",
+    "darken",
+    "edge_blur"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": true,
+    "employer_ein": true,
+    "box1_wages": true,
+    "box2_fed_withholding": true
+   },
+   "boxes": 185,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "Hill-sharp and Sons",
+    "employer_ein": "72-2976723",
+    "box1_wages": "128514.44",
+    "box2_fed_withholding": "16151.86"
+   },
+   "truth": {
+    "employer_name": "Hill-Sharp and Sons",
+    "employer_ein": "72-2976723",
+    "box1_wages": 128514.44,
+    "box2_fed_withholding": 16151.86
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1454",
+   "noise": [
+    "crop",
+    "darken",
+    "edge_blur",
+    "gravel",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 163,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Olsen Group and Sons",
+    "employer_ein": "06-0821097",
+    "box1_wages": 152768.97,
+    "box2_fed_withholding": 46754.6
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1455",
+   "noise": [
+    "crop",
+    "edge_blur",
+    "rain"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": true,
+    "employer_ein": true,
+    "box1_wages": true,
+    "box2_fed_withholding": false
+   },
+   "boxes": 182,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "Ramos, Powers and Newman PLc",
+    "employer_ein": "38-4991487",
+    "box1_wages": "45906.68",
+    "box2_fed_withholding": "4104.14"
+   },
+   "truth": {
+    "employer_name": "Ramos, Powers and Newman PLC",
+    "employer_ein": "38-4991487",
+    "box1_wages": 45906.68,
+    "box2_fed_withholding": 7760.3
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1567",
+   "noise": [
+    "brighten",
+    "crop",
+    "darken",
+    "edge_blur",
+    "flare",
+    "fog",
+    "gravel",
+    "rain",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 55,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Davis LLC LLC",
+    "employer_ein": "20-7294998",
+    "box1_wages": 179589.74,
+    "box2_fed_withholding": 39917.79
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1588",
+   "noise": [
+    "brighten",
+    "crop",
+    "edge_blur",
+    "gravel",
+    "rain",
+    "shadow"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 180,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "4159MasseyTunnelApt.319",
+    "employer_ein": null,
+    "box1_wages": "86736.15",
+    "box2_fed_withholding": "6635.32"
+   },
+   "truth": {
+    "employer_name": "Armstrong-Franco and Sons",
+    "employer_ein": "90-5338039",
+    "box1_wages": 99208.24,
+    "box2_fed_withholding": 20524.17
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1675",
+   "noise": [
+    "brighten",
+    "darken",
+    "edge_blur",
+    "fog",
+    "gravel",
+    "rain",
+    "shadow"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 173,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "8629 Maldonado Radial",
+    "employer_ein": null,
+    "box1_wages": "217643.93",
+    "box2_fed_withholding": "16649.76"
+   },
+   "truth": {
+    "employer_name": "Brown-Cole Group",
+    "employer_ein": "12-2433482",
+    "box1_wages": 197619.79,
+    "box2_fed_withholding": 48186.05
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1690",
+   "noise": [
+    "brighten",
+    "crop",
+    "edge_blur",
+    "fog",
+    "shadow"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 190,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "957 Lauren Avenue Suite 683",
+    "employer_ein": null,
+    "box1_wages": "53778.03",
+    "box2_fed_withholding": "4114.02"
+   },
+   "truth": {
+    "employer_name": "Bruce, Morris and Riddle PLC",
+    "employer_ein": "37-1136076",
+    "box1_wages": 52139.99,
+    "box2_fed_withholding": 14698.3
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1723",
+   "noise": [
+    "brighten",
+    "darken",
+    "fog",
+    "gravel"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": true,
+    "employer_ein": true,
+    "box1_wages": true,
+    "box2_fed_withholding": true
+   },
+   "boxes": 192,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "Lane, Richardson and Nichols Group",
+    "employer_ein": "54-6463297",
+    "box1_wages": "136578.06",
+    "box2_fed_withholding": "26040.33"
+   },
+   "truth": {
+    "employer_name": "Lane, Richardson and Nichols Group",
+    "employer_ein": "54-6463297",
+    "box1_wages": 136578.06,
+    "box2_fed_withholding": 26040.33
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1798",
+   "noise": [
+    "darken",
+    "rain",
+    "shadow"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 171,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "Group",
+    "employer_ein": null,
+    "box1_wages": "160446.73",
+    "box2_fed_withholding": "12274.17"
+   },
+   "truth": {
+    "employer_name": "Sanchez and Sons Group",
+    "employer_ein": "61-2112063",
+    "box1_wages": 195681.1,
+    "box2_fed_withholding": 53963.67
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1943",
+   "noise": [
+    "crop",
+    "shadow"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 184,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "552 Jesse Valleys Suite 734",
+    "employer_ein": null,
+    "box1_wages": "199147.34",
+    "box2_fed_withholding": "15234.77"
+   },
+   "truth": {
+    "employer_name": "Davis Ltd LLC",
+    "employer_ein": "47-8118849",
+    "box1_wages": 167005.8,
+    "box2_fed_withholding": 33971.55
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1944",
+   "noise": [
+    "crop",
+    "darken",
+    "fog",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 99,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Moore-Hunt LLC",
+    "employer_ein": "67-8192415",
+    "box1_wages": 194311.43,
+    "box2_fed_withholding": 28480.07
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_1969",
+   "noise": [
+    "brighten",
+    "flare",
+    "fog",
+    "rain",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 73,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Ross Inc Ltd",
+    "employer_ein": "83-0575042",
+    "box1_wages": 100110.99,
+    "box2_fed_withholding": 31670.32
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2057",
+   "noise": [
+    "brighten",
+    "crop",
+    "darken",
+    "flare",
+    "gravel",
+    "rain"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 82,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Smith, Boyd and Calderon LLC",
+    "employer_ein": "92-4410709",
+    "box1_wages": 159319.15,
+    "box2_fed_withholding": 23143.47
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2183",
+   "noise": [
+    "crop",
+    "fog",
+    "gravel"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": true,
+    "employer_ein": true,
+    "box1_wages": true,
+    "box2_fed_withholding": true
+   },
+   "boxes": 184,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "Rogers and Sons LLc",
+    "employer_ein": "91-6056710",
+    "box1_wages": "235886.09",
+    "box2_fed_withholding": "36282.39"
+   },
+   "truth": {
+    "employer_name": "Rogers and Sons LLC",
+    "employer_ein": "91-6056710",
+    "box1_wages": 235886.09,
+    "box2_fed_withholding": 36282.39
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2211",
+   "noise": [
+    "edge_blur",
+    "fog",
+    "rain",
+    "shadow"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 177,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "17340 Peterson Walk",
+    "employer_ein": null,
+    "box1_wages": "132003.49",
+    "box2_fed_withholding": "10098.27"
+   },
+   "truth": {
+    "employer_name": "Campbell, Singh and Diaz and Sons",
+    "employer_ein": "42-2248187",
+    "box1_wages": 133656.33,
+    "box2_fed_withholding": 14878.87
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2261",
+   "noise": [
+    "brighten",
+    "crop",
+    "darken",
+    "edge_blur",
+    "rain"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": true,
+    "employer_ein": true,
+    "box1_wages": true,
+    "box2_fed_withholding": true
+   },
+   "boxes": 182,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "Kirk-Marquez LLC",
+    "employer_ein": "94-3789615",
+    "box1_wages": "240612.45",
+    "box2_fed_withholding": "30167.97"
+   },
+   "truth": {
+    "employer_name": "Kirk-Marquez LLC",
+    "employer_ein": "94-3789615",
+    "box1_wages": 240612.45,
+    "box2_fed_withholding": 30167.97
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2413",
+   "noise": [
+    "crop",
+    "flare",
+    "fog",
+    "gravel",
+    "rain",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 2,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Foley, Williams and Stevens Group",
+    "employer_ein": "39-1798690",
+    "box1_wages": 100541.63,
+    "box2_fed_withholding": 20703.06
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2430",
+   "noise": [
+    "crop",
+    "edge_blur",
+    "fog",
+    "gravel"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 120,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Reese, Lee and Gonzalez and Sons",
+    "employer_ein": "14-3429243",
+    "box1_wages": 66167.05,
+    "box2_fed_withholding": 19881.41
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2470",
+   "noise": [
+    "brighten",
+    "darken",
+    "edge_blur",
+    "flare",
+    "fog",
+    "gravel",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 69,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Morales-Alexander PLC",
+    "employer_ein": "54-0139532",
+    "box1_wages": 72188.57,
+    "box2_fed_withholding": 16920.98
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2529",
+   "noise": [
+    "darken",
+    "edge_blur",
+    "flare",
+    "gravel",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 2,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Parsons, Kennedy and Weber and Sons",
+    "employer_ein": "58-8740106",
+    "box1_wages": 141902.47,
+    "box2_fed_withholding": 42039.03
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2644",
+   "noise": [
+    "brighten",
+    "gravel",
+    "rain"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": true,
+    "employer_ein": true,
+    "box1_wages": true,
+    "box2_fed_withholding": true
+   },
+   "boxes": 179,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "Lopez,Harrison and Russo Ltd",
+    "employer_ein": "13-8333455",
+    "box1_wages": "246611.38",
+    "box2_fed_withholding": "54028.15"
+   },
+   "truth": {
+    "employer_name": "Lopez, Harrison and Russo Ltd",
+    "employer_ein": "13-8333455",
+    "box1_wages": 246611.38,
+    "box2_fed_withholding": 54028.15
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2705",
+   "noise": [
+    "darken",
+    "edge_blur",
+    "flare",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 4,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Buckley, Brown and Armstrong Group",
+    "employer_ein": "73-8438702",
+    "box1_wages": 68900.98,
+    "box2_fed_withholding": 18636.77
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2746",
+   "noise": [
+    "edge_blur",
+    "fog"
+   ],
+   "classified": "w2",
+   "hit": {
+    "employer_name": true,
+    "employer_ein": true,
+    "box1_wages": false,
+    "box2_fed_withholding": true
+   },
+   "boxes": 187,
+   "geometry": {
+    "employer_name": {
+     "label_box": true,
+     "value_box": true
+    },
+    "employer_ein": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box1_wages": {
+     "label_box": true,
+     "value_box": true
+    },
+    "box2_fed_withholding": {
+     "label_box": true,
+     "value_box": true
+    }
+   },
+   "read": {
+    "employer_name": "Thompson Ltd Inc",
+    "employer_ein": "86-6801887",
+    "box1_wages": "158107.71",
+    "box2_fed_withholding": "38815.63"
+   },
+   "truth": {
+    "employer_name": "Thompson Ltd Inc",
+    "employer_ein": "86-6801887",
+    "box1_wages": 142450.6,
+    "box2_fed_withholding": 38815.63
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2789",
+   "noise": [
+    "brighten",
+    "crop",
+    "edge_blur",
+    "flare",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 84,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Cunningham, Cooper and Powell and Sons",
+    "employer_ein": "12-1427483",
+    "box1_wages": 118587.23,
+    "box2_fed_withholding": 14056.13
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2797",
+   "noise": [
+    "edge_blur",
+    "flare",
+    "fog",
+    "gravel",
+    "rain",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 2,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Phillips and Sons PLC",
+    "employer_ein": "99-7409591",
+    "box1_wages": 85661.4,
+    "box2_fed_withholding": 20808.11
+   }
+  },
+  {
+   "file": "W2_XL_input_noisy_2962",
+   "noise": [
+    "crop",
+    "flare",
+    "fog",
+    "shadow"
+   ],
+   "classified": null,
+   "hit": {
+    "employer_name": false,
+    "employer_ein": false,
+    "box1_wages": false,
+    "box2_fed_withholding": false
+   },
+   "boxes": 8,
+   "geometry": {
+    "employer_name": {
+     "label_box": false,
+     "value_box": false
+    },
+    "employer_ein": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box1_wages": {
+     "label_box": false,
+     "value_box": false
+    },
+    "box2_fed_withholding": {
+     "label_box": false,
+     "value_box": false
+    }
+   },
+   "read": {
+    "employer_name": null,
+    "employer_ein": null,
+    "box1_wages": null,
+    "box2_fed_withholding": null
+   },
+   "truth": {
+    "employer_name": "Johnson-Michael PLC",
+    "employer_ein": "25-2530443",
+    "box1_wages": 145951.66,
+    "box2_fed_withholding": 47304.54
+   }
+  }
+ ]
+}

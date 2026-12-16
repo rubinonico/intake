@@ -1,10 +1,20 @@
 .venv/
-build/
 data/corpus/
 raw/
 __pycache__/
 *.pyc
 .env
+
+# build/ is scratch, except the numbers of record. Those are the artefact every figure on the page
+# has to be traceable to, so a fresh clone has to carry them: without them the page loses two of its
+# three corpora and the honesty test fails on a clean checkout.
+build/*
+!build/metrics.json
+!build/metrics_ocr.json
+!build/model.json
+!build/external_irs.json
+!build/kaggle_w2.json
+!build/coverage.json
 
 # the two outside corpora are downloaded, not committed: 58 MB of parquet and 2.1 GB of Kaggle zip
 data/external/*.parquet

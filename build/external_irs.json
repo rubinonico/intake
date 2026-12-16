@@ -1,0 +1,101 @@
+{
+ "corpus": "TrevorJS/irs-forms",
+ "documents": 2885,
+ "by_kind": {
+  "form": 1085,
+  "publication": 1374,
+  "instructions": 404,
+  "other": 22
+ },
+ "named_any_type": 232,
+ "false_matches": 226,
+ "false_match_rate_on_non_forms": 0.0786,
+ "non_form_documents": 2876,
+ "false_by_type": {
+  "w2": 181,
+  "k1": 35,
+  "charity": 7,
+  "1099div": 2,
+  "1099int": 1
+ },
+ "instructions_named": {
+  "w2": 46,
+  "1099div": 1,
+  "charity": 1,
+  "1099int": 1,
+  "k1": 10
+ },
+ "publications_named": {
+  "charity": 4,
+  "w2": 16,
+  "k1": 1
+ },
+ "recall_on_real_forms": {
+  "1099div": "0/1",
+  "1099int": "0/1",
+  "1099nec": "0/1",
+  "w2": "6/6"
+ },
+ "examples": [
+  [
+   "i2290sp_23.pdf",
+   "w2",
+   112899
+  ],
+  [
+   "i2290_23.pdf",
+   "w2",
+   81822
+  ],
+  [
+   "f2290sp_23.pdf",
+   "w2",
+   16837
+  ],
+  [
+   "f2290_23.pdf",
+   "k1",
+   13006
+  ],
+  [
+   "i720.pdf",
+   "w2",
+   118257
+  ],
+  [
+   "f2290sp.pdf",
+   "w2",
+   17752
+  ],
+  [
+   "i2290sp.pdf",
+   "w2",
+   111650
+  ],
+  [
+   "f2290.pdf",
+   "w2",
+   14070
+  ],
+  [
+   "i2290.pdf",
+   "w2",
+   81434
+  ],
+  [
+   "f720.pdf",
+   "w2",
+   24066
+  ],
+  [
+   "p5337.pdf",
+   "charity",
+   3172
+  ],
+  [
+   "p5961.pdf",
+   "w2",
+   2560
+  ]
+ ]
+}

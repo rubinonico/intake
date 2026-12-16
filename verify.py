@@ -294,8 +294,10 @@ def main():
     # snapshot the page before anything runs: a test that regenerates it would otherwise hide drift
     page = config.DOCS / "index.html"
     snapshot = page.read_bytes() if page.exists() else None
-    check_tests()
+    # corpus first: the endpoint test asks the server to run the bundled corpus, so on a clean
+    # checkout it has to exist before the suite runs
     check_corpus()
+    check_tests()
     check_page(snapshot)
     check_coverage()
     check_kaggle_consistency()

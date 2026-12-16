@@ -73,8 +73,8 @@ The page works two ways. Opened as a file, it replays a recorded run. Served fro
 local endpoint, the drop zone actually processes documents:
 
 ```bash
-python -m intake.server                  # http://127.0.0.1:8765, bundled corpus only
-python -m intake.server --allow-upload   # also accept PDFs dropped on the page
+python serve.py                  # http://127.0.0.1:8765, bundled corpus only
+python serve.py --allow-upload   # also accept PDFs dropped on the page
 ```
 
 With `--allow-upload`, dropped files are written to a fresh temp directory, parsed, and deleted in

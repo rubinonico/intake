@@ -38,7 +38,7 @@ Perform these in order. Each has a completion criterion; do not start the next u
 2. **Run the thing.** `\.venv\Scripts\python.exe run_demo.py` then
    `PYTHONPATH=src .venv\Scripts\python.exe -m unittest discover -s tests`. Done when you see `PASS`,
    `8 documents · 7 filed · 1 needs a human`, and `Ran 23 tests ... OK`.
-3. **Read the ticket ladder** in `.hermes/plans/2026-12-16_031122-intake-completion.md`. Done when you
+3. **Read the ticket ladder** in `.tools/plans/2026-12-16_031122-intake-completion.md`. Done when you
    can name the ticket you are claiming and what blocks it.
 4. **Claim one ticket.** One agent per ticket; write your ticket ID in the commit message. Done when
    the ticket is claimed and no other agent is touching those files.
@@ -118,5 +118,5 @@ Each of these cost a debugging session. Re-read before touching the same code.
 ## Handoff artefacts to keep current
 
 `README.md` (reader first), `RESULTS.md` (every figure with its reproducing command), `TECHNICAL.md`
-(module map and known limits), `.hermes/plans/` (ticket ladder and results column),
+(module map and known limits), `.tools/plans/` (ticket ladder and results column),
 `docs/index.html` (generated), `build/*.json` (the numbers of record).

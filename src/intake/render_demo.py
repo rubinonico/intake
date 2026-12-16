@@ -8,6 +8,7 @@ import json
 import re
 
 from . import config
+from .strategy.predicates import PREDICATES
 
 TYPE_NAMES = {"w2": "W-2", "1099int": "1099-INT", "1099nec": "1099-NEC",
               "1099div": "1099-DIV", "k1": "K-1", "charity": "Receipt"}
@@ -238,8 +239,9 @@ TEMPLATE = r"""<!doctype html>
 <section class="block" id="does"><div class="wrap">
   <h2 class="reveal">Every number, traced or refused.</h2>
   <p class="reveal">A field @@PRODUCT@@ cannot read comes back empty and the document goes to the
-    review pile. On the 132-document test set @@PRODUCT@@ refused <strong>24 of 24</strong>
-    unreadable fields and raised no false alarms.</p>
+    review pile. On the @@CORPUS_N@@-document test set @@PRODUCT@@ refused
+    <strong>@@M_REFUSE@@</strong> unreadable fields and raised <strong>@@M_FALSE@@</strong> false
+    alarms.</p>
   <p class="reveal">@@PRODUCT@@ does not compute MAGI either. Documents carry gross receipts, and
     MAGI needs adjustments that only a person can supply, so any strategy that needs MAGI stops and
     names the fact @@PRODUCT@@ is waiting for.</p>
@@ -257,12 +259,13 @@ TEMPLATE = r"""<!doctype html>
       <tr><td>Two-digit errors caught</td><td class="num">@@M_TRANS@@</td><td class="num">@@M_TRANS@@</td></tr>
     </tbody>
   </table>
+  <p class="reveal">@@CORPORA@@</p>
   <p class="reveal">@@EXTERNAL@@</p>
   <p class="reveal">@@EXTERNAL2@@</p>
   <p class="reveal" style="margin-top:18px">The last row is the honest one. @@PRODUCT@@ cannot see a
     number that is wrong but looks normal, because the document agrees with itself. Catching that
-    needs a second source: the payroll register, the 941, an IRS transcript, or last year's return.
-    That control is designed and not built.</p>
+    needs a second source: the payroll register, the quarterly return, an IRS transcript, or last
+    year's return. That control is designed and not built.</p>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -511,11 +514,37 @@ def _memo_lines(memo, name, limit=6):
     return out
 
 
+def _load(name):
+    try:
+        return json.loads((config.BUILD / name).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def corpora_line():
+    """All three corpora with their sample sizes, read from the artefacts that measured them."""
+    parts = []
+    m = _load("metrics.json")
+    if m:
+        parts.append(f"own synthetic corpus, {m['documents']} documents, {m['field_count']} "
+                     f"field values, {m['field_exact_match_all']:.1%} read exactly")
+    ext = _load("external_irs.json")
+    if ext:
+        parts.append(f"real IRS forms, instructions and publications written by someone else, "
+                     f"{ext['documents']:,} documents, no field labels so only the classifier "
+                     f"is scored")
+    k = _load("kaggle_w2.json")
+    if k:
+        parts.append(f"photographed noisy W-2s from another generator, {k['documents']} documents, "
+                     f"{k['all_four_fields']} with all four fields exact")
+    return ("Three corpora: " + "; ".join(parts) + ". Each limit sits beside its own number.")\
+        if parts else ""
+
+
 def external_line():
     """One sentence from the second corpus, or nothing if it has not been run."""
-    try:
-        ext = json.loads((config.BUILD / "external_irs.json").read_text(encoding="utf-8"))
-    except Exception:
+    ext = _load("external_irs.json")
+    if not ext:
         return ""
     return (f"On {ext['documents']:,} real IRS documents from another source, "
             f"{ext['false_matches']} of {ext['non_form_documents']:,} documents that are not "
@@ -526,14 +555,17 @@ def external_line():
 
 def external_line2():
     """The photographed-form result, or nothing if that run has not happened."""
-    try:
-        k = json.loads((config.BUILD / "kaggle_w2.json").read_text(encoding="utf-8"))
-    except Exception:
+    k = _load("kaggle_w2.json")
+    if not k:
         return ""
+    geo = k.get("geometry") or {}
+    tail = ("Reading them needs the box positions, which is measured above and still short of the "
+            "values the page prints." if geo else
+            "The values sit beside the labels rather than after a colon, so reading them needs "
+            "the box positions, and that is not built.")
     return (f"On {k['documents']} photographed, damaged W-2s from another source, "
             f"{k['classified_w2']} were typed correctly and {k['all_four_fields']} had their four "
-            f"fields read exactly. The values sit beside the labels rather than after a colon, so "
-            f"reading them needs the box positions, and that is not built.")
+            f"fields read exactly. {tail}")
 
 
 def _metrics(path, key):
@@ -597,10 +629,24 @@ def build(decisions_path, memo_path, out_path):
         v = _metrics(p, key)
         return default if v is None else f"{v * 100:.1f}%"
 
+    # the store count and the predicate count are the two figures that decide the coverage claim,
+    # so they are written to an artefact rather than typed into the page
+    (config.BUILD / "coverage.json").write_text(
+        json.dumps({"strategies": int(store_n), "predicates": len(PREDICATES)}, indent=1),
+        encoding="utf-8")
+
+    degraded = _metrics(m_text, "degraded_docs")
+    recall = _metrics(m_text, "review_queue_recall")
+    corrupted = _metrics(m_text, "corrupted_docs")
+    caught = _metrics(m_text, "corrupted_flagged_by_confidence")
+    false_flags = _metrics(m_text, "review_queue_false_flags")
+    corpus_n = _metrics(m_text, "documents")
+    unmeasured = "not measured in this run"
+
     subs = {
         "@@PRODUCT@@": config.PRODUCT,
-        "@@N@@": store_n,
-        "@@PREDICATES@@": "15",
+        "@@N@@": str(store_n),
+        "@@PREDICATES@@": str(len(PREDICATES)),
         "@@C_DOCS@@": str(len(docs)),
         "@@C_APPLIES@@": applies,
         "@@C_NEEDS@@": needs,
@@ -608,13 +654,17 @@ def build(decisions_path, memo_path, out_path):
         "@@DOCROWS@@": doc_html,
         "@@APPLY@@": apply_html,
         "@@NEED@@": need_html,
-        "@@M_TYPE_TEXT@@": pct(m_text, "doctype_accuracy", "not measured in this run"),
-        "@@M_TYPE_OCR@@": pct(m_ocr, "doctype_accuracy", "not measured in this run"),
-        "@@M_FIELD_TEXT@@": pct(m_text, "field_exact_match_all", "not measured in this run"),
-        "@@M_FIELD_OCR@@": pct(m_ocr, "field_exact_match_all", "not measured in this run"),
-        "@@M_REFUSE@@": "24 of 24",
-        "@@M_FALSE@@": "0",
-        "@@M_TRANS@@": "0 of 12",
+        "@@M_TYPE_TEXT@@": pct(m_text, "doctype_accuracy", unmeasured),
+        "@@M_TYPE_OCR@@": pct(m_ocr, "doctype_accuracy", unmeasured),
+        "@@M_FIELD_TEXT@@": pct(m_text, "field_exact_match_all", unmeasured),
+        "@@M_FIELD_OCR@@": pct(m_ocr, "field_exact_match_all", unmeasured),
+        "@@M_REFUSE@@": (unmeasured if None in (degraded, recall)
+                         else f"{round(degraded * recall)} of {degraded}"),
+        "@@M_FALSE@@": unmeasured if false_flags is None else str(false_flags),
+        "@@M_TRANS@@": (unmeasured if None in (corrupted, caught)
+                        else f"{caught} of {corrupted}"),
+        "@@CORPUS_N@@": unmeasured if corpus_n is None else str(corpus_n),
+        "@@CORPORA@@": corpora_line(),
         "@@EXTERNAL@@": external_line(),
         "@@EXTERNAL2@@": external_line2(),
         "@@PAYLOAD@@": json.dumps({"docs": docs, "filed": filed, "review": review,

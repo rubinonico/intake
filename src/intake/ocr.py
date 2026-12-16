@@ -13,6 +13,10 @@ import pymupdf
 from rapidocr_onnxruntime import RapidOCR
 
 DPI = 200
+# A picture opened as a page is already 1:1 at 72 dpi. Rendering it larger only upsamples: measured
+# on the Kaggle W-2 corpus, 200 dpi found 62 boxes where native found 184, and the small printed box
+# labels came back only at native size.
+IMAGE_DPI = 72
 IMAGES = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".webp"}
 _engine = None
 
@@ -33,6 +37,20 @@ def _ocr_page(page, dpi=DPI):
     return [t[1] for t in result]
 
 
+def _ocr_boxes(page, dpi=DPI):
+    """Same read, keeping the four corners of every box so geometry can be matched later."""
+    pix = page.get_pixmap(dpi=dpi)
+    result, _ = engine()(pix.tobytes("png"))
+    out = []
+    for item in result or []:
+        quad, text, score = item[0], item[1], item[2]
+        xs = [float(pt[0]) for pt in quad]
+        ys = [float(pt[1]) for pt in quad]
+        out.append({"text": text, "score": float(score),
+                    "x0": min(xs), "y0": min(ys), "x1": max(xs), "y1": max(ys)})
+    return out
+
+
 def ocr_pdf(path, dpi=DPI):
     out = []
     with pymupdf.open(path) as doc:
@@ -41,9 +59,22 @@ def ocr_pdf(path, dpi=DPI):
     return "\n".join(out)
 
 
-def ocr_image(path):
+def ocr_pdf_boxes(path, dpi=DPI):
+    out = []
+    with pymupdf.open(path) as doc:
+        for page in doc:
+            out.extend(_ocr_boxes(page, dpi))
+    return out
+
+
+def ocr_image(path, dpi=IMAGE_DPI):
     with pymupdf.open(path) as doc:      # pymupdf opens a picture as a one-page document
-        return "\n".join(_ocr_page(doc[0]))
+        return "\n".join(_ocr_page(doc[0], dpi))
+
+
+def ocr_image_boxes(path):
+    with pymupdf.open(path) as doc:
+        return _ocr_boxes(doc[0], IMAGE_DPI)
 
 
 def has_text_layer(path, min_chars=40):
@@ -73,6 +104,26 @@ def read(path, force_ocr=False):
         with pymupdf.open(p) as doc:
             return "\n".join(pg.get_text() for pg in doc), "text-layer"
     return ocr_pdf(p), "ocr"
+
+
+def read_boxes(path, force_ocr=False):
+    """Return (text, source, boxes). Boxes are empty when the text came from a text layer."""
+    p = Path(path)
+    suffix = p.suffix.lower()
+    if suffix in IMAGES:
+        # two scales, because they are good at different things: the printed box labels only come
+        # back at native size, and the classifier's two-anchor rule scores better on the 200 dpi
+        # read. Measured on the 30-document Kaggle sample: native alone classifies 12 of 30.
+        boxes = ocr_image_boxes(p)
+        return ocr_image(p, dpi=DPI), "ocr", boxes
+    if suffix != ".pdf":
+        text, source = read(p, force_ocr)
+        return text, source, []
+    if not force_ocr and has_text_layer(p):
+        with pymupdf.open(p) as doc:
+            return "\n".join(pg.get_text() for pg in doc), "text-layer", []
+    boxes = ocr_pdf_boxes(p)
+    return "\n".join(b["text"] for b in boxes), "ocr", boxes
 
 
 if __name__ == "__main__":

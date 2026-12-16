@@ -12,9 +12,10 @@ Synthetic documents only. No real taxpayer data, ever.
 
 | If you are… | Open this | Takes |
 |---|---|---|
-| HR, recruiting, or screening this as a work sample | [`docs/index.html`](docs/index.html): open the file, nothing to install, dark mode included | 60 seconds |
+| HR, recruiting, or screening this as a work sample | [`docs/for-hiring-managers.md`](docs/for-hiring-managers.md), then [`docs/index.html`](docs/index.html): open the file, nothing to install, dark mode included | 60 seconds |
 | A client or partner | the next two sections | 2 minutes |
 | An engineer | [`TECHNICAL.md`](TECHNICAL.md), then [`RESULTS.md`](RESULTS.md) | 10 minutes |
+| Reviewing it as code | [`verify.py`](verify.py) is the single command that rebuilds every figure and fails on drift; [`SECURITY.md`](SECURITY.md) is the abuse pass | 5 minutes |
 
 ## What Intake does, in plain words
 
@@ -54,6 +55,7 @@ python -m venv .venv && .venv/Scripts/activate      # or: source .venv/bin/activ
 pip install -r requirements.txt
 python run_demo.py                                  # the eight sample documents
 python run_demo.py --input "C:\path	o\documents"   # your own folder of PDFs
+python verify.py                                    # rebuild every figure, fail on drift
 ```
 
 Roughly ten seconds, offline, no key. It runs the eight sample documents in `data/sample/`

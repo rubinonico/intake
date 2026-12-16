@@ -151,38 +151,77 @@ the next change, and it is not built.
 (CC0, 2,000 synthetic W-2s plus noise-augmented twins and a truth sheet). Sampled deterministically,
 heaviest noise first: shadow, flare, fog, rain, snow, gravel, blur, rotate and crop, up to nine
 augmentations on one page. These are JPEG photographs, so the text layer is empty and everything
-depends on OCR.
+depends on OCR. Scoring runs `triage.decide`, the shipped path, so the measurement cannot drift from
+the product.
 
-| measure | before | after |
+| measure | before | after | n |
+|---|---|---|---|
+| classified as W-2 | 15 | **15** | 30 |
+| employer name exact | 0 | **8** | 30 |
+| employer EIN exact | 0 | **8** | 30 |
+| box 1 wages exact | 0 | **6** | 30 |
+| box 2 withholding exact | 0 | **7** | 30 |
+| all four exact | 0 | **5** | 30 |
+
+**The target was 12 of 30. It did not get there, and the ceiling says it cannot.** Before writing
+any extractor, the correct value for each field was searched for anywhere in the OCR text. If the
+characters are not in the text, no extractor, line-based or geometric, can produce them:
+
+| ceiling, correct string anywhere in the OCR text | result | n |
 |---|---|---|
-| classified as W-2 | 1 of 30 | **15 of 30** |
-| employer name exact | 0 of 30 | 0 of 30 |
-| employer EIN exact | 0 of 30 | 0 of 30 |
-| box 1 wages exact | 0 of 30 | 0 of 30 |
-| box 2 withholding exact | 0 of 30 | 0 of 30 |
-| all four exact | 0 of 30 | 0 of 30 |
+| employer name present | 16 | 30 |
+| employer EIN present | 19 | 30 |
+| box 1 wages present | 16 | 30 |
+| box 2 withholding present | 21 | 30 |
+| **all four present** | **10** | **30** |
 
-**Two defects this corpus found, both real.**
+So 12 of 30 was unreachable on this sample before any code changed, and 5 is 50% of what any
+extractor could have scored here.
 
-1. **A JPEG was read as text.** `ocr.read` treated every non-PDF as a UTF-8 text stream, so a
-   photograph arrived as 591,422 characters of binary and the classifier answered "unknown". No
-   exception, no warning, nothing to notice. Images now route through pymupdf into RapidOCR, and a
-   binary file that is neither a picture nor a PDF returns `unsupported` instead of being decoded
-   as prose.
-2. **The classifier only looked at the first 400 characters**, on the assumption that a form prints
-   its title at the top. A photographed form puts its title wherever it fits. Classification now
-   also accepts printed box labels, but only two of them together and only on a document short
-   enough to be a form. That lifted this corpus from 1 of 30 to 15 of 30 and cost
-   almost nothing on the IRS corpus (225 to 226 false matches of
-   2876), which is the check that keeps the change honest.
+## What the geometry change does, and where it stops
 
-**What still fails, and why it is structural.** Field extraction is 0 of 30 and the cause is not
-tuning. `extract()` requires `label: value` on one physical line, which is how the generated corpus
-and a text-layer PDF both read. On a real form the value sits beside or underneath the label with no
-colon, so the line split finds nothing and every field comes back null. Fixing this needs the OCR
-box geometry, meaning match a label box, then take the nearest value box to its right or below. That
-is the next piece of work and it is not built.
+`src/intake/layout.py`: match the printed label box, then take the nearest box to its right on the
+same line, else the nearest box below it in the same column, with the value validated against what
+that field can look like. Filled only where the line path left a field empty.
+
+| per field | label box found | value box found | value correct |
+|---|---|---|---|
+| employer name | 15 | 15 | 8 |
+| employer EIN | 15 | 8 | 8 |
+| box 1 wages | 16 | 16 | 6 |
+| box 2 withholding | 15 | 15 | 7 |
+
+Two scale changes made this possible, and both were measured rather than assumed:
+
+1. **A photographed page must be read at its native size.** Rendering a picture at 200 dpi found 62
+   OCR boxes where native found 184, and the small printed box labels came back only at native size.
+   They never appear at 72, 100, 150, 200 or 300 dpi upsampled, and tiling into 1, 2, 4 or 8 strips
+   does not recover them either.
+2. **The classifier still needs the 200 dpi text.** Native alone dropped classification from 15 of 30
+   to 12 of 30. Images are now read twice: native for the boxes, 200 dpi for the text. That restores
+   15 and keeps the field gains. Two OCR passes per image is the price, and it is stated here
+   because it is a real cost.
+
+**The four failure modes that survive, in order of how many documents they cost:**
+
+1. **The label is never detected.** On 14 of 30 documents the small printed label does not come back
+   from OCR at all, because a shadow or a flare wipes 6 to 8 point text out of a roughly 100 dpi
+   photograph. Every document carrying `flare` or `shadow` scored 0 of 30 on all four fields; every
+   document carrying `brighten` scored 4 of 15.
+2. **The characters are misread even when the box is found.** `150442.84` comes back as `150402.04`,
+   and `Thomas, Johnson and Garza PLC` as `Tbomas, Jobsso asd Garta P'c`. This is the largest single
+   loss and no geometry can repair it. It is the OCR engine's limit on a damaged photograph.
+3. **The value box is not located.** For the EIN the label appears on 15 documents but a value box
+   is found on 8: the number sits further from its label than the search reach allows, or the
+   digits fail the EIN pattern after OCR mangles the dash.
+4. **One page is effectively blank to OCR**, returning 45 characters in total.
 
 **What these numbers are not.** Thirty documents is a small sample, the corpus is synthetic W-2s from
-another generator rather than real client forms, and only four fields are scored because four is
-what the W-2 schema holds.
+another generator rather than real client forms, and only four fields are scored because four is what
+the W-2 schema holds. The 5 of 30 is a floor set by OCR on deliberately brutal photographs, not a
+measure of the extractor on a clean scan: on the eight-document sample, one scan is read end to end.
+
+**What would move it next, in order of expected return:** preprocess for glare and shadow before OCR
+(the `flare` and `shadow` documents are 0 of 30 and they are the whole gap), then deskew, then a
+second OCR engine as a tiebreak vote. None of those is built, and each needs its own before and
+after on this same 30.

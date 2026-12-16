@@ -268,7 +268,10 @@ class Handler(BaseHTTPRequestHandler):
                         return self._json(400, {"error": "a document has too many pages"})
                 result = run_uploads(files)
             else:
-                payload = json.loads(body or b"{}")
+                try:
+                    payload = json.loads(body or b"{}")
+                except ValueError:
+                    return self._json(400, {"error": "body is not json"})
                 if payload.get("source", "corpus") != "corpus":
                     return self._json(400, {"error": "unknown source"})
                 result = run_corpus()

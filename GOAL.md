@@ -71,10 +71,23 @@ Perform these in order. Each has a completion criterion; do not start the next u
 | Own synthetic corpus, text layer | 132 docs, 484 fields | 93.2% field match, 24 of 24 unreadable refused, 0 false alarms, 0 of 12 transpositions caught |
 | Own synthetic corpus, OCR | 132 docs | 70.9% field match, 97.7% whitespace-insensitive |
 | IRS forms and publications (external) | 2,885 docs | 226 of 2,876 non-forms wrongly given a type (7.86%) |
-| Kaggle noisy W-2 photographs (external) | 30 docs, up to 9 augmentations | 15 of 30 typed correctly, 0 of 30 with all four fields exact |
+| Kaggle noisy W-2 photographs (external) | 30 docs, up to 9 augmentations | 15 of 30 typed correctly, 5 of 30 with all four fields exact, ceiling 10 of 30 |
 
-The last row is the open engineering problem: `extract()` expects `label: value` on one line, and a
-real form prints the value beside the label.
+The last row was the open engineering problem and is now measured to its limit: `layout.py` reads
+the OCR boxes instead of the lines, which took all-four from 0 to 5 of 30 against a target of 12. A
+ceiling measurement taken before any code changed found the correct value present in the OCR text
+for only 10 of 30 documents, so 12 was unreachable on this sample. The surviving failure modes are
+listed in `RESULTS.md`.
+
+## Gates at 2026-12-16
+
+| Gate | State | Evidence |
+|---|---|---|
+| G1 Stranger test | **open, needs a human** | `docs/stranger-test.md` does not exist yet |
+| G2 Own-documents test | half | `python fresh_clone_check.py` on Windows; the other OS is CI, not yet run |
+| G3 Reproducibility test | **passes** | `python verify.py` exits 0; one changed digit makes it exit 1 naming the file |
+| G4 Honesty test | **passes** | every figure in the results section traces to a `build/*.json`; all three corpora named with n |
+| G5 Engineering test | measured, target missed | 0 to 5 of 30, ceiling 10 of 30, failure modes recorded |
 
 ---
 

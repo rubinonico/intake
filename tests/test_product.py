@@ -286,5 +286,90 @@ class Media(unittest.TestCase):
         self.assertGreater(len(text), 80, "OCR returned almost nothing for a rendered page")
 
 
+class Geometry(unittest.TestCase):
+    """Box geometry, on hand-built boxes so the rule is tested without an OCR run."""
+
+    def _box(self, text, x0, y0, x1, y1):
+        return {"text": text, "score": 0.9, "x0": x0, "y0": y0, "x1": x1, "y1": y1}
+
+    def test_value_below_the_label(self):
+        from intake import layout
+        boxes = [
+            self._box("1 Wages, tips, other compensation", 600, 100, 760, 120),
+            self._box("42,000.00", 620, 122, 700, 140),
+        ]
+        fields = {"box1_wages": None, "employer_name": None, "employer_ein": None,
+                  "box2_fed_withholding": None}
+        fields, nulls = layout.fill(fields, boxes, "w2")
+        self.assertEqual(fields["box1_wages"], "42,000.00")
+        self.assertIn("employer_name", nulls)
+
+    def test_value_to_the_right_of_the_label(self):
+        from intake import layout
+        boxes = [
+            self._box("Employer identification number", 100, 200, 260, 218),
+            self._box("12-3456789", 270, 200, 340, 218),
+        ]
+        fields = {k: None for k in layout.LABELS["w2"]}
+        fields, _nulls = layout.fill(fields, boxes, "w2")
+        self.assertEqual(fields["employer_ein"], "12-3456789")
+
+    def test_no_label_means_no_guess(self):
+        from intake import layout
+        boxes = [self._box("42,000.00", 620, 122, 700, 140)]
+        fields = {k: None for k in layout.LABELS["w2"]}
+        fields, nulls = layout.fill(fields, boxes, "w2")
+        self.assertEqual(set(nulls), set(layout.LABELS["w2"]))
+        self.assertTrue(all(v is None for v in fields.values()))
+
+    def test_a_name_is_not_taken_as_money(self):
+        from intake import layout
+        boxes = [
+            self._box("Federal income tax withheld", 600, 100, 760, 120),
+            self._box("SUNSHINE HOLDINGS LP", 620, 122, 900, 140),
+        ]
+        fields = {k: None for k in layout.LABELS["w2"]}
+        fields, _nulls = layout.fill(fields, boxes, "w2")
+        self.assertIsNone(fields["box2_fed_withholding"])
+
+    def test_a_doctype_without_labels_is_untouched(self):
+        from intake import layout
+        fields = {"box1_interest": None}
+        out, nulls = layout.fill(fields, [self._box("anything", 0, 0, 10, 10)], "1099int")
+        self.assertEqual(out, {"box1_interest": None})
+        self.assertEqual(nulls, ["box1_interest"])
+
+
+class Honesty(unittest.TestCase):
+    """Every figure the page prints must exist in a build/*.json artefact (gate G4)."""
+
+    def test_page_figures_trace_to_artefacts(self):
+        import verify
+        config.BUILD.mkdir(exist_ok=True)
+        # the honesty check needs the artefacts the page reads, so build them first
+        import subprocess
+        subprocess.run([sys.executable, str(ROOT / "run_demo.py")], cwd=ROOT,
+                       capture_output=True, text=True, check=True)
+        page = (config.DOCS / "index.html").read_text(encoding="utf-8")
+        start, end = page.find('id="results"'), page.find('id="limits"')
+        self.assertGreater(start, 0)
+        self.assertGreater(end, start)
+        section = re.sub(r"<[^>]+>", " ", page[start:end])
+        known = verify.artefact_numbers()
+        unbacked = sorted({m for m in re.findall(r"\d[\d,]*(?:\.\d+)?", section)
+                           if round(float(m.replace(",", "")), 4) not in known})
+        self.assertEqual(unbacked, [], f"figures with no artefact: {unbacked}")
+
+    def test_page_prints_all_three_corpora_with_sizes(self):
+        page = (config.DOCS / "index.html").read_text(encoding="utf-8")
+        section = re.sub(r"<[^>]+>", " ", page[page.find('id="results"'):page.find('id="limits"')])
+        self.assertIn("Three corpora", section)
+        self.assertIn("own synthetic corpus", section)
+        self.assertIn("IRS documents", section)
+        self.assertIn("photographed", section)
+        self.assertIn("484 field values", section)
+        self.assertIn("30 documents", section)
+
+
 if __name__ == "__main__":
     unittest.main()

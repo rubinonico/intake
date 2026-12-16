@@ -15,6 +15,7 @@ import re as _re
 
 from . import ocr
 from . import config
+from . import layout
 
 REVIEW_THRESHOLD = config.REVIEW_THRESHOLD
 CLIENT = config.CLIENT[0]
@@ -55,7 +56,7 @@ FORCE_OCR = False
 
 def read_text(path):
     """Text layer when present, local OCR when not (.txt = an already-OCR'd stream)."""
-    text, source = ocr.read(path, force_ocr=FORCE_OCR)
+    text, _source = ocr.read(path, force_ocr=FORCE_OCR)
     return text
 
 
@@ -194,10 +195,9 @@ def belongs(text, client=CLIENT, year=YEAR):
 
 
 def decide(path):
-    text = read_text(path)
+    text, source, boxes = ocr.read_boxes(path, force_ocr=FORCE_OCR)
     doctype = classify(text)
-    rec = {"doc_id": path.stem, "source": str(path), "doctype": doctype,
-           "input": ocr.read(path, force_ocr=FORCE_OCR)[1]}
+    rec = {"doc_id": path.stem, "source": str(path), "doctype": doctype, "input": source}
     if doctype is None:
         rec.update(slot=None, p=0.0, review=True, reason="unclassified",
                    criteria={"type_match": 0.0}, fields={}, nulls=[])
@@ -205,6 +205,10 @@ def decide(path):
 
     slot = SCHEMAS[doctype][1]
     fields, nulls = extract(text, doctype)
+    # a form prints its label small and its value under it, with no colon: the line path cannot see
+    # that, so the boxes fill in whatever it left empty
+    if boxes:
+        fields, nulls = layout.fill(fields, boxes, doctype)
     required = len(fields)
     found = required - len(nulls)
     plaus, notes = plausibility(doctype, fields)

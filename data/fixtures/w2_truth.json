@@ -1,0 +1,123 @@
+{
+ "W2_XL_input_noisy_1062": {
+  "noise": [
+   "brighten",
+   "crop"
+  ],
+  "employer_name": "Parker, Lyons and Braun LLC",
+  "employer_ein": "31-3986681",
+  "box1_wages": 195795.2,
+  "box2_fed_withholding": 69345.52
+ },
+ "W2_XL_input_noisy_1138": {
+  "noise": [
+   "brighten",
+   "darken",
+   "edge_blur",
+   "flare",
+   "rain"
+  ],
+  "employer_name": "Johnson, Fletcher and Rose and Sons",
+  "employer_ein": "57-6893888",
+  "box1_wages": 89369.6,
+  "box2_fed_withholding": 22828.31
+ },
+ "W2_XL_input_noisy_1455": {
+  "noise": [
+   "crop",
+   "edge_blur",
+   "rain"
+  ],
+  "employer_name": "Ramos, Powers and Newman PLC",
+  "employer_ein": "38-4991487",
+  "box1_wages": 45906.68,
+  "box2_fed_withholding": 7760.3
+ },
+ "W2_XL_input_noisy_1675": {
+  "noise": [
+   "brighten",
+   "darken",
+   "edge_blur",
+   "fog",
+   "gravel",
+   "rain",
+   "shadow"
+  ],
+  "employer_name": "Brown-Cole Group",
+  "employer_ein": "12-2433482",
+  "box1_wages": 197619.79,
+  "box2_fed_withholding": 48186.05
+ },
+ "W2_XL_input_noisy_1798": {
+  "noise": [
+   "darken",
+   "rain",
+   "shadow"
+  ],
+  "employer_name": "Sanchez and Sons Group",
+  "employer_ein": "61-2112063",
+  "box1_wages": 195681.1,
+  "box2_fed_withholding": 53963.67
+ },
+ "W2_XL_input_noisy_1969": {
+  "noise": [
+   "brighten",
+   "flare",
+   "fog",
+   "rain",
+   "shadow"
+  ],
+  "employer_name": "Ross Inc Ltd",
+  "employer_ein": "83-0575042",
+  "box1_wages": 100110.99,
+  "box2_fed_withholding": 31670.32
+ },
+ "W2_XL_input_noisy_2211": {
+  "noise": [
+   "edge_blur",
+   "fog",
+   "rain",
+   "shadow"
+  ],
+  "employer_name": "Campbell, Singh and Diaz and Sons",
+  "employer_ein": "42-2248187",
+  "box1_wages": 133656.33,
+  "box2_fed_withholding": 14878.87
+ },
+ "W2_XL_input_noisy_2430": {
+  "noise": [
+   "crop",
+   "edge_blur",
+   "fog",
+   "gravel"
+  ],
+  "employer_name": "Reese, Lee and Gonzalez and Sons",
+  "employer_ein": "14-3429243",
+  "box1_wages": 66167.05,
+  "box2_fed_withholding": 19881.41
+ },
+ "W2_XL_input_noisy_2644": {
+  "noise": [
+   "brighten",
+   "gravel",
+   "rain"
+  ],
+  "employer_name": "Lopez, Harrison and Russo Ltd",
+  "employer_ein": "13-8333455",
+  "box1_wages": 246611.38,
+  "box2_fed_withholding": 54028.15
+ },
+ "W2_XL_input_noisy_2789": {
+  "noise": [
+   "brighten",
+   "crop",
+   "edge_blur",
+   "flare",
+   "shadow"
+  ],
+  "employer_name": "Cunningham, Cooper and Powell and Sons",
+  "employer_ein": "12-1427483",
+  "box1_wages": 118587.23,
+  "box2_fed_withholding": 14056.13
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "_": "Example answers for the fictional SAMPLE TAXPAYER. Every value here is invented. Copy this file, answer the same keys for a real client, and pass it with --facts. The keys are the ones the workplan prints under 'Ask the client for'.",
+
+  "filing_status": "mfj",
+  "magi": 142000,
+  "children_under_17": 1,
+  "traditional_ira_balance": 0,
+  "plan_at_work": true,
+  "has_hsa_eligible_plan": false,
+  "employees": 0,
+  "has_exclusive_use_space": false,
+  "has_unrealized_losses": true,
+  "rental_count": 0,
+  "real_estate_hours": 0
+}

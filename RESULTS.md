@@ -226,6 +226,29 @@ measure of the extractor on a clean scan: on the eight-document sample, one scan
 second OCR engine as a tiebreak vote. None of those is built, and each needs its own before and
 after on this same 30.
 
+## The human step, measured
+
+The pipeline stops when a document cannot be read and prints the questions. It now also accepts the
+answers. `run_demo.py --facts <file>` takes a JSON object, marks every entry `supplied` instead of
+`read` on the workplan, and lets a typed value override a value the OCR read, because the person is
+looking at the paper and the pipeline is not.
+
+Measured on the eight-document sample, same documents, same predicates:
+
+| | facts carried | applies | needs one fact | ruled out |
+|---|---|---|---|---|
+| documents only | 11 | 2 | **12** | 1 |
+| 11 answers supplied | 22 | **8** | **0** | **7** |
+
+The workplan generates the form to fill: it prints the missing keys ranked by how many strategies
+each one unblocks. On the sample that is `magi` (4), then `children_under_17`, `employees`,
+`filing_status` and `traditional_ira_balance` (2 each), then six singletons. Eleven answers close all
+twelve open questions and move the plan to 8 applies and 7 ruled out.
+
+**What is still not built.** There is no form in the browser and no way to type an answer into the
+page. The door is a file and a flag, which is the honest shape for a project with no login, but a
+preparer would expect to click. `server.py` does not pass supplied facts through at all.
+
 ## The gates, measured
 
 | Gate | Command | Result |

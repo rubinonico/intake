@@ -19,6 +19,10 @@ def main():
     config.BUILD.mkdir(exist_ok=True)
 
     src = Path(sys.argv[sys.argv.index("--input") + 1]) if "--input" in sys.argv else config.SAMPLE
+    supplied = None
+    if "--facts" in sys.argv:
+        facts_path = Path(sys.argv[sys.argv.index("--facts") + 1])
+        supplied = json.loads(facts_path.read_text(encoding="utf-8"))
     files = sorted(src.glob("*.pdf"))
     if not files:
         sys.exit(f"no PDF documents in {src}")
@@ -41,7 +45,7 @@ def main():
     assert not invented, f"a value was invented on {invented}"
 
     memo_path = config.BUILD / "client_memo.md"
-    text, buckets, facts, n = plan.build(decisions, memo_path)
+    text, buckets, facts, n = plan.build(decisions, memo_path, supplied)
     print(f"facts {len(facts)} · applies {len(buckets['applies'])} · "
           f"needs a fact {len(buckets['unknown'])} · ruled out {len(buckets['ruled_out'])}")
 

@@ -118,13 +118,28 @@ def render(recs, buckets, total, facts, prov, kind):
     out += ["", f"## Ruled out ({len(buckets['ruled_out'])})", ""]
     for t, ben, irc, why in buckets["ruled_out"]:
         out.append(f"- {t} — {why}")
+
+    # the door: this list is the form a person fills in. Each key is one question to the client.
+    asked = {}
+    for _t, _b, _i, why in buckets["unknown"]:
+        if why.startswith("need "):
+            for k in why[5:].split(", "):
+                asked[k] = asked.get(k, 0) + 1
+    if asked:
+        ranked = sorted(asked.items(), key=lambda kv: (-kv[1], kv[0]))
+        out += ["", "## Ask the client for", "",
+                " · ".join(f"`{k}` ({n})" for k, n in ranked), "",
+                "Type the answers into a JSON object and re-run with `--facts <file>`. Each answer "
+                "is labelled `supplied` on this workplan, and every strategy it unblocks moves out "
+                "of the list above."]
+
     out += ["", "---",
             "Education, not advice. Every 'needs one fact' line is a question for the client, "
             "not a gap for the model to fill."]
     return "\n".join(out)
 
 
-def build(decisions_path, out_path):
+def build(decisions_path, out_path, supplied=None):
     recs = [json.loads(l) for l in open(decisions_path, encoding="utf-8") if l.strip()]
     foreign = [r["doc_id"] for r in recs
                if not (r.get("belongs_notes") or {}).get("client_name_match")]
@@ -132,6 +147,14 @@ def build(decisions_path, out_path):
     con = sqlite3.connect(config.STORE)
     con.row_factory = sqlite3.Row
     facts, prov, kind = facts_from_documents(recs)
+    # The documents ran out. A person is now looking at the paper, so what they type overrides a
+    # value the pipeline read, and it is labelled `supplied` rather than `read` on the workplan.
+    for key, value in (supplied or {}).items():
+        if value is None or key.startswith("_"):     # a "_" key is a note to the reader, not a fact
+            continue
+        facts[key] = value
+        prov[key] = ["typed by a human"]
+        kind[key] = SUPPLIED
     buckets, total = evaluate(facts, con)
     text = render(recs, buckets, total, facts, prov, kind)
     with open(out_path, "w", encoding="utf-8", newline="") as fh:

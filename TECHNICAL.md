@@ -52,6 +52,10 @@ Every fact in a workplan is labelled, because a document proves a field, not a s
   `is_owner` from a K-1 present; `gross_receipts` from wages + business + interest + dividends)
 - **supplied** — typed by a human (filing status, dependants, IRA balances)
 
+A human closes the loop: `run_demo.py --facts <file>` merges a JSON object in as `supplied`, over a
+read value if it collides, and the workplan's "Ask the client for" list is the form to fill. On the
+eight-document sample eleven answers take the open questions from 12 to 0.
+
 **MAGI is never derived.** The join once computed `magi` as gross receipts and compared it to the
 Roth phase-outs; that was wrong and is now `gross_receipts`, with MAGI predicates refusing until
 a human supplies the real figure.

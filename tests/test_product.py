@@ -371,5 +371,52 @@ class Honesty(unittest.TestCase):
         self.assertIn("30 documents", section)
 
 
+class SuppliedFacts(unittest.TestCase):
+    """The door: a human answers the workplan's questions and the pipeline carries on."""
+
+    ANSWERS = {"filing_status": "mfj", "magi": 142000, "children_under_17": 1,
+               "traditional_ira_balance": 0, "plan_at_work": True,
+               "has_hsa_eligible_plan": False, "employees": 0,
+               "has_exclusive_use_space": False, "has_unrealized_losses": True,
+               "rental_count": 0, "real_estate_hours": 0}
+
+    @classmethod
+    def setUpClass(cls):
+        config.BUILD.mkdir(exist_ok=True)
+        cls.dec = config.BUILD / "sf_decisions.jsonl"
+        with open(cls.dec, "w", encoding="utf-8") as fh:
+            for f in sorted(config.SAMPLE.glob("*.pdf")):
+                fh.write(json.dumps(triage.decide(f)) + "\n")
+        cls.memo = config.BUILD / "sf_memo.md"
+        cls.before = plan.build(cls.dec, cls.memo)[1]
+        cls.text, cls.after, cls.facts, _n = plan.build(cls.dec, cls.memo, cls.ANSWERS)
+
+    def test_questions_exist_before_the_answers(self):
+        self.assertGreater(len(self.before["unknown"]), 0,
+                           "with no answers there is nothing for a person to do")
+
+    def test_every_question_resolves_once_answered(self):
+        self.assertEqual(len(self.after["unknown"]), 0,
+                         "an answered fact left a strategy undecided")
+
+    def test_answers_are_labelled_supplied_not_read(self):
+        self.assertIn("_(supplied)_", self.text)
+        self.assertIn("typed by a human", self.text)
+
+    def test_a_typed_answer_overrides_a_read_value(self):
+        _t, _b, facts, _n = plan.build(self.dec, self.memo, {"earned_income": 1})
+        self.assertEqual(facts["earned_income"], 1)
+
+    def test_a_note_key_is_not_a_fact(self):
+        _t, _b, facts, _n = plan.build(self.dec, self.memo, {"_note": "ignore me", "magi": 5})
+        self.assertNotIn("_note", facts)
+        self.assertEqual(facts["magi"], 5)
+
+    def test_the_workplan_prints_the_form_to_fill(self):
+        _t, buckets, _f, _n = plan.build(self.dec, config.BUILD / "sf_memo2.md")
+        self.assertIn("Ask the client for", (config.BUILD / "sf_memo2.md").read_text(encoding="utf-8"))
+        self.assertGreater(len(buckets["unknown"]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

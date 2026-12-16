@@ -27,6 +27,9 @@ Synthetic documents only. No real taxpayer data, ever.
 4. **Files the document.** Each one is assigned to a slot in the workpaper.
 5. **Plans.** Facts the documents carry are checked against 405 tax strategies, and the run
    produces three lists: what applies, what needs one more fact, and what is ruled out.
+6. **Accepts the answers.** The workplan prints the facts it is still waiting for, ranked by how
+   many strategies each one unblocks. Type them into a JSON file and re-run with `--facts`; every
+   answer is labelled `supplied` on the workplan and the questions close.
 
 ## What Intake will not do
 

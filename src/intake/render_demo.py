@@ -12,7 +12,7 @@ from . import config
 TYPE_NAMES = {"w2": "W-2", "1099int": "1099-INT", "1099nec": "1099-NEC",
               "1099div": "1099-DIV", "k1": "K-1", "charity": "Receipt"}
 SOURCE = {"text-layer": "read from the page", "ocr": "read from a scan",
-          "text-stream": "read from a text file"}
+          "text-stream": "read from a text file", "unsupported": "not a document we can read"}
 
 TEMPLATE = r"""<!doctype html>
 <html lang="en" data-theme="light">
@@ -258,6 +258,7 @@ TEMPLATE = r"""<!doctype html>
     </tbody>
   </table>
   <p class="reveal">@@EXTERNAL@@</p>
+  <p class="reveal">@@EXTERNAL2@@</p>
   <p class="reveal" style="margin-top:18px">The last row is the honest one. @@PRODUCT@@ cannot see a
     number that is wrong but looks normal, because the document agrees with itself. Catching that
     needs a second source: the payroll register, the 941, an IRS transcript, or last year's return.
@@ -523,6 +524,18 @@ def external_line():
             f"mention its name, and that check is not built.")
 
 
+def external_line2():
+    """The photographed-form result, or nothing if that run has not happened."""
+    try:
+        k = json.loads((config.BUILD / "kaggle_w2.json").read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    return (f"On {k['documents']} photographed, damaged W-2s from another source, "
+            f"{k['classified_w2']} were typed correctly and {k['all_four_fields']} had their four "
+            f"fields read exactly. The values sit beside the labels rather than after a colon, so "
+            f"reading them needs the box positions, and that is not built.")
+
+
 def _metrics(path, key):
     try:
         return json.loads(path.read_text(encoding="utf-8")).get(key)
@@ -603,6 +616,7 @@ def build(decisions_path, memo_path, out_path):
         "@@M_FALSE@@": "0",
         "@@M_TRANS@@": "0 of 12",
         "@@EXTERNAL@@": external_line(),
+        "@@EXTERNAL2@@": external_line2(),
         "@@PAYLOAD@@": json.dumps({"docs": docs, "filed": filed, "review": review,
                                    "applies": int(applies), "needs": int(needs),
                                    "ruled": int(ruled)}),

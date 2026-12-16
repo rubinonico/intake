@@ -17,7 +17,7 @@ render `docs/index.html` from that run. Writes only into `build/` and `docs/`.
 ```
 src/intake/
   config.py          one place for paths, the fictional persona, the review threshold, PRODUCT
-  ocr.py             PDF text layer first, else local RapidOCR (ONNX, CPU)
+  ocr.py             PDF text layer first, else local RapidOCR (ONNX, CPU); pictures too
   triage.py          classify → extract → plausibility → routing decision + review queue
   local_model.py     logistic regression exposing choice / noul / score; calibration in RESULTS
   plan.py            facts from documents (read / inferred / supplied) → predicates → workplan
@@ -78,7 +78,7 @@ wired in — the demo needs no key.
 PYTHONPATH=src python -m unittest discover -s tests
 ```
 
-20 tests. Endpoint: token gate on the dashboard, corpus run returning 132 documents, multipart upload of two PDFs, non-PDF refused, oversize refused before the body is read, uploads refused by default, telemetry holding counts but no IP or filename column. Store shape (405 / 11 / citation on every row / 50 promoted), all 15 predicates resolving to real
+23 tests. Endpoint: token gate on the dashboard, corpus run returning 132 documents, multipart upload of two PDFs, non-PDF refused, oversize refused before the body is read, uploads refused by default, telemetry holding counts but no IP or filename column. Store shape (405 / 11 / citation on every row / 50 promoted), all 15 predicates resolving to real
 rows, empty facts producing zero decisions, no invented value on any unreadable field, OCR path
 actually exercised by the scanned sample, `magi` never derived, withholding bridged, the coverage
 line present, all three outcome lists non-empty, and the page containing its own limits while

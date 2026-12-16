@@ -74,11 +74,35 @@ def _best_match(hay, needle, step=2):
     return best
 
 
+# A photographed form does not carry its title where a generated one does. These anchors are the
+# box labels, which survive OCR because they are printed large and never abbreviated. They only
+# count on a document short enough to be a form: publications and instructions run to dozens of
+# pages and quote the same words, which is where the false matches came from.
+ANCHORS = {
+    "w2": ("Wages, tips, other compensation", "Federal income tax withheld"),
+    "1099int": ("Interest income", "Early withdrawal penalty"),
+    "1099div": ("Total ordinary dividends", "Qualified dividends"),
+    "1099nec": ("Nonemployee compensation",),
+    "k1": ("Partner's share of income", "Partner's distributive share"),
+}
+FORM_MAX_CHARS = 6000
+
+
 def classify(text):
-    hay = _norm(text[:400])
+    head = _norm(text[:400])
+    whole = _norm(text) if len(text) <= FORM_MAX_CHARS else ""
     scores = {}
     for doctype, (keywords, _slot, _f) in SCHEMAS.items():
-        scores[doctype] = max(_best_match(hay, _norm(k)) for k in keywords)
+        score = max(_best_match(head, _norm(k)) for k in keywords)
+        if whole:
+            # one phrase proves nothing: a publication mentions it. Two printed box labels
+            # side by side is a form.
+            hits = sum(1 for a in ANCHORS.get(doctype, ()) if _norm(a) in whole)
+            if hits >= 2:
+                score = 1.0
+            elif hits == 1:
+                score = max(score, 0.6)
+        scores[doctype] = score
     doctype, score = max(scores.items(), key=lambda kv: kv[1])
     return doctype if score >= 0.82 else None
 

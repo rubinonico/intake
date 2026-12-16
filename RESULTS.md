@@ -143,3 +143,46 @@ measures extraction quality.
 **What to do about it.** Require a layout anchor, not a label: a form must carry its own box
 numbering in the expected places before the type is assigned, otherwise it goes to review. That is
 the next change, and it is not built.
+
+
+## Third corpus: 30 photographed, noisy W-2s from Kaggle
+
+`data/external/eval_kaggle.py`, on `kaggle.com/datasets/mcvishnu1/fake-w2-us-tax-form-dataset`
+(CC0, 2,000 synthetic W-2s plus noise-augmented twins and a truth sheet). Sampled deterministically,
+heaviest noise first: shadow, flare, fog, rain, snow, gravel, blur, rotate and crop, up to nine
+augmentations on one page. These are JPEG photographs, so the text layer is empty and everything
+depends on OCR.
+
+| measure | before | after |
+|---|---|---|
+| classified as W-2 | 1 of 30 | **15 of 30** |
+| employer name exact | 0 of 30 | 0 of 30 |
+| employer EIN exact | 0 of 30 | 0 of 30 |
+| box 1 wages exact | 0 of 30 | 0 of 30 |
+| box 2 withholding exact | 0 of 30 | 0 of 30 |
+| all four exact | 0 of 30 | 0 of 30 |
+
+**Two defects this corpus found, both real.**
+
+1. **A JPEG was read as text.** `ocr.read` treated every non-PDF as a UTF-8 text stream, so a
+   photograph arrived as 591,422 characters of binary and the classifier answered "unknown". No
+   exception, no warning, nothing to notice. Images now route through pymupdf into RapidOCR, and a
+   binary file that is neither a picture nor a PDF returns `unsupported` instead of being decoded
+   as prose.
+2. **The classifier only looked at the first 400 characters**, on the assumption that a form prints
+   its title at the top. A photographed form puts its title wherever it fits. Classification now
+   also accepts printed box labels, but only two of them together and only on a document short
+   enough to be a form. That lifted this corpus from 1 of 30 to 15 of 30 and cost
+   almost nothing on the IRS corpus (225 to 226 false matches of
+   2876), which is the check that keeps the change honest.
+
+**What still fails, and why it is structural.** Field extraction is 0 of 30 and the cause is not
+tuning. `extract()` requires `label: value` on one physical line, which is how the generated corpus
+and a text-layer PDF both read. On a real form the value sits beside or underneath the label with no
+colon, so the line split finds nothing and every field comes back null. Fixing this needs the OCR
+box geometry, meaning match a label box, then take the nearest value box to its right or below. That
+is the next piece of work and it is not built.
+
+**What these numbers are not.** Thirty documents is a small sample, the corpus is synthetic W-2s from
+another generator rather than real client forms, and only four fields are scored because four is
+what the W-2 schema holds.

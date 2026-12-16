@@ -262,5 +262,29 @@ class Endpoint(unittest.TestCase):
         self.assertNotIn("path", cols)
 
 
+class Media(unittest.TestCase):
+    """A picture is OCR'd, and an unknown binary file is refused, not read as text."""
+
+    def test_binary_that_is_not_a_picture_is_unsupported(self):
+        from intake import ocr
+        bad = config.BUILD / "not-a-doc.txt"
+        bad.write_bytes(b"\x00\x01\xff\xfe binary junk \x00" * 40)
+        text, source = ocr.read(bad)
+        self.assertEqual(source, "unsupported")
+        self.assertEqual(text, "")
+
+    def test_a_picture_goes_through_ocr(self):
+        import pymupdf
+        from intake import ocr
+        pdf = config.SAMPLE / "W2-002.pdf"
+        with pymupdf.open(pdf) as doc:
+            pix = doc[0].get_pixmap(dpi=150)
+            image = config.BUILD / "page.jpg"
+            pix.pil_save(str(image), format="JPEG", quality=80)
+        text, source = ocr.read(image)
+        self.assertEqual(source, "ocr")
+        self.assertGreater(len(text), 80, "OCR returned almost nothing for a rendered page")
+
+
 if __name__ == "__main__":
     unittest.main()

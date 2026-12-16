@@ -1,5 +1,7 @@
 pymupdf>=1.24
-rapidocr-onnxruntime>=1.3
+# 1.2.3 is the newest release on PyPI; a `>=1.3` pin made a fresh clone uninstallable, which only a
+# clean venv showed. Keep the ceiling so a future 1.3 API break is a deliberate change.
+rapidocr-onnxruntime>=1.2.3,<1.3
 numpy>=1.26
 
 # measurement only: nothing in src/ imports these. Both are needed by data/external/, which is how

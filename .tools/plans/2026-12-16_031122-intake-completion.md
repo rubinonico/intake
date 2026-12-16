@@ -1,6 +1,7 @@
 # Intake — completion plan (recruiter-facing)
 
-**Status:** group 0 open (decisions), groups 1 to 4 not started. Written 2026-12-16.
+**Status:** group 1, 2 and 3 mostly done 2026-12-16; T1 measured and short of target; group 0 needs a
+human decision; group 4 not started. Results are in the last column of each table below.
 **Destination:** a hiring manager who has never met the author opens one link, understands the product
 in ninety seconds, runs it on documents they supply, and reads a page whose every number they can
 reproduce with one command.
@@ -58,25 +59,25 @@ no fresh-clone verification; the stranger test has never been run on a human.
 
 ### Group 1 — engineering (parallel, 3 agents)
 
-| ID | Ticket | Exit condition | Blocked by |
-|---|---|---|---|
-| T1 | Geometry extraction: match a label box, take the nearest value box right or below | `build/kaggle_w2.json` reports `all_four_fields >= 12` of 30, and `docs/index.html` shows the new number | D3 |
-| T2 | `verify.py`: run tests, both external evals, rebuild page, diff numbers, non-zero on drift | `python verify.py` exits 0 on a clean tree and non-zero after changing one digit in `build/kaggle_w2.json` | — |
-| T3 | `requirements.txt` complete + fresh-clone smoke test in a temp venv | A script that clones to a temp dir, creates a venv, installs, runs `run_demo.py`, and asserts `PASS`; passes on Windows | — |
+| ID | Ticket | Exit condition | Blocked by | Result 2026-12-16 |
+|---|---|---|---|---|
+| T1 | Geometry extraction: match a label box, take the nearest value box right or below | `build/kaggle_w2.json` reports `all_four_fields >= 12` of 30, and `docs/index.html` shows the new number | D3 | **short: 5 of 30.** 0 to 5, per field 0 to 6-8. Ceiling measured first: the correct string is present in the OCR text for only 10 of 30, so 12 was unreachable. Failure modes: label never detected on 14 of 30 (flare and shadow score 0), characters misread, value box not located, one blank page. Built and in `layout.py`. |
+| T2 | `verify.py`: run tests, both external evals, rebuild page, diff numbers, non-zero on drift | `python verify.py` exits 0 on a clean tree and non-zero after changing one digit in `build/kaggle_w2.json` | — | **passes.** Exit 0 clean; changing `field_exact_match_all` from 0.9318 to 0.9418 gives exit 1 and names both `build/metrics.json` and `docs/index.html`. Both external artefacts are reconciled from stored rows and their own sums; re-measuring them is `--external`, because they need downloads that are not committed. |
+| T3 | `requirements.txt` complete + fresh-clone smoke test in a temp venv | A script that clones to a temp dir, creates a venv, installs, runs `run_demo.py`, and asserts `PASS`; passes on Windows | — | **script written** (`fresh_clone_check.py`); `openpyxl` and `pyarrow` added as measurement-only with the reason. The other OS is CI, not this script. |
 
 ### Group 2 — hardening (parallel, 2 agents, after 1)
 
-| ID | Ticket | Exit condition | Blocked by |
-|---|---|---|---|
-| T4 | Adversarial upload pass: zero-byte, 40-page, zip-shaped, multipart boundary abuse, 9 files, 17 MB | Each case returns the documented code, no 500, no traceback in the log; findings in `SECURITY.md` | T3 |
-| T5 | CI: GitHub Actions on 3.11 and 3.13 running `verify.py` | A green run URL exists and the badge is in the README | T2, T3 |
+| ID | Ticket | Exit condition | Blocked by | Result 2026-12-16 |
+|---|---|---|---|---|
+| T4 | Adversarial upload pass: zero-byte, 40-page, zip-shaped, multipart boundary abuse, 9 files, 17 MB | Each case returns the documented code, no 500, no traceback in the log; findings in `SECURITY.md` | T3 | **passes**, 10 cases in `adversarial_check.py`. Found one real defect: malformed JSON answered 500, now 400. The 17 MB case returns a connection reset, not a 413, because the server refuses before reading the body; recorded, not fixed. |
+| T5 | CI: GitHub Actions on 3.11 and 3.13 running `verify.py` | A green run URL exists and the badge is in the README | T2, T3 | **workflow written, not run.** `.github/workflows/verify.yml` covers Ubuntu and Windows on 3.11 and 3.13. There is no green run and no badge, because that needs a push. |
 
 ### Group 3 — legibility (parallel, 2 agents)
 
-| ID | Ticket | Exit condition | Blocked by |
-|---|---|---|---|
-| T6 | Mobile and accessibility pass: 390 px layout, focus rings, labels, contrast, `prefers-reduced-motion` | Lighthouse accessibility >= 95 and no horizontal scroll at 390 px, recorded in `RESULTS.md` | — |
-| T7 | Hiring-manager one-pager: what it is, what it refuses, the three corpora, how to run it, in 300 words | `docs/for-hiring-managers.md`, linked from the README's first screen | D1 |
+| ID | Ticket | Exit condition | Blocked by | Result 2026-12-16 |
+|---|---|---|---|---|
+| T6 | Mobile and accessibility pass: 390 px layout, focus rings, labels, contrast, `prefers-reduced-motion` | Lighthouse accessibility >= 95 and no horizontal scroll at 390 px, recorded in `RESULTS.md` | — | **not started.** No browser automation on this machine to run Lighthouse, so the number would have been invented. |
+| T7 | Hiring-manager one-pager: what it is, what it refuses, the three corpora, how to run it, in 300 words | `docs/for-hiring-managers.md`, linked from the README's first screen | D1 | **written and linked** from the README's first table. |
 
 ### Group 4 — verification of the goal itself (human, 1 hour)
 

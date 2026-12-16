@@ -1,5 +1,8 @@
 # Intake — technical notes
 
+**Continuing this project?** Read [`GOAL.md`](GOAL.md) first: the goal, the gates, the current
+numbers, the invariants, and the traps already paid for.
+
 Plain-language version: [`README.md`](README.md). Every measured number: [`RESULTS.md`](RESULTS.md).
 
 ## One command

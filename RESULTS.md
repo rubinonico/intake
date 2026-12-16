@@ -225,3 +225,24 @@ measure of the extractor on a clean scan: on the eight-document sample, one scan
 (the `flare` and `shadow` documents are 0 of 30 and they are the whole gap), then deskew, then a
 second OCR engine as a tiebreak vote. None of those is built, and each needs its own before and
 after on this same 30.
+
+## The gates, measured
+
+| Gate | Command | Result |
+|---|---|---|
+| G2 own documents, Windows | `python fresh_clone_check.py` | clone 0.5 s, venv 7.9 s, `pip install` 34.8 s, `run_demo.py` 5.4 s, `PASS`. A fresh clone of HEAD in a temp directory, no cache, no `.venv`. |
+| G2 own documents, other OS | `.github/workflows/verify.yml` | **not run.** No WSL and no Docker on this machine. The workflow exists and has never executed. |
+| G3 reproducibility | `python verify.py` | exit 0 on a clean tree. `field_exact_match_all` 0.9318 changed to 0.9418 gives exit 1 naming `build/metrics.json` and `docs/index.html`. |
+| G4 honesty | `verify.py` and `tests/` | every figure in the page's results section exists in a `build/*.json`; all three corpora named with their sample sizes. |
+| T4 abuse pass | `python adversarial_check.py` | 10 of 10 cases return their documented code, no 500. The 17 MB body is refused before it is read, so the client sees a connection reset rather than the 413. |
+| T6 no horizontal scroll | a real browser at a 390 px and a 360 px viewport | `scrollWidth == clientWidth` at both widths, 0 px overflow, no element past the right edge. |
+| T6 focus rings | static check of the generated page | **none existed.** `:focus-visible` appeared zero times before this pass; one rule added. |
+
+**The fresh-clone test earned its place immediately.** Its first run failed to install at all:
+`requirements.txt` pinned `rapidocr-onnxruntime>=1.3` and 1.2.3 is the newest release on PyPI. The
+working `.venv` had 1.2.3 already and pip never re-resolved it, so nothing in this repository had
+ever noticed. That is the class of defect only a clean machine finds.
+
+**What T6 does not have.** No Lighthouse score. Nothing here could run it, and a number that was not
+produced by a tool is worse than a blank, so the accessibility gate is recorded as partially
+measured: overflow measured, focus rules added, contrast and Lighthouse not measured.

@@ -141,6 +141,7 @@ TEMPLATE = r"""<!doctype html>
  .js .reveal { opacity:0; transform:translateY(16px); }
  .js .reveal.in { opacity:1; transform:none; transition:opacity .6s var(--ease), transform .6s var(--ease); }
  @media (prefers-reduced-motion: reduce) { .js .reveal, .js .doc { opacity:1; transform:none; } }
+ :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
 
  table { width:100%; border-collapse:collapse; font-size:15px; margin:8px 0 0; }
  th, td { text-align:left; padding:11px 8px; border-top:1px solid var(--hair); vertical-align:top; }

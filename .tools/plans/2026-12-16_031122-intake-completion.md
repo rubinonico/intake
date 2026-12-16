@@ -76,7 +76,7 @@ no fresh-clone verification; the stranger test has never been run on a human.
 
 | ID | Ticket | Exit condition | Blocked by | Result 2026-12-16 |
 |---|---|---|---|---|
-| T6 | Mobile and accessibility pass: 390 px layout, focus rings, labels, contrast, `prefers-reduced-motion` | Lighthouse accessibility >= 95 and no horizontal scroll at 390 px, recorded in `RESULTS.md` | — | **not started.** No browser automation on this machine to run Lighthouse, so the number would have been invented. |
+| T6 | Mobile and accessibility pass: 390 px layout, focus rings, labels, contrast, `prefers-reduced-motion` | Lighthouse accessibility >= 95 and no horizontal scroll at 390 px, recorded in `RESULTS.md` | — | **partly done, and the number is in `RESULTS.md`.** 0 px horizontal overflow measured in a real browser at 390 px and 360 px. `:focus-visible` was absent from the page entirely; one rule added. `prefers-reduced-motion` was already handled. **No Lighthouse score**: nothing on this machine could run it, and the number would have been invented. Contrast not measured. |
 | T7 | Hiring-manager one-pager: what it is, what it refuses, the three corpora, how to run it, in 300 words | `docs/for-hiring-managers.md`, linked from the README's first screen | D1 | **written and linked** from the README's first table. |
 
 ### Group 4 — verification of the goal itself (human, 1 hour)

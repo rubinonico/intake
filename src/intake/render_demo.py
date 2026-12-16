@@ -81,6 +81,12 @@ TEMPLATE = r"""<!doctype html>
    padding:14px 16px; overflow-x:auto; font-size:12.5px; line-height:1.6; color:var(--ink); }
  .cmd p { font-size:13px; color:var(--muted); margin:10px 0 0; }
 
+ .live { margin:16px auto 0; max-width:560px; }
+ .live p { font-size:13.5px; color:var(--muted); margin:0 0 8px; min-height:18px; }
+ .runbtn { appearance:none; border:1px solid var(--hair); background:var(--panel); color:var(--ink);
+   font:inherit; font-size:14px; padding:9px 16px; border-radius:999px; cursor:pointer; }
+ .runbtn:hover { border-color:var(--accent); color:var(--accent); }
+ .runbtn[disabled] { opacity:.5; cursor:default; }
  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:22px 0 0; }
  @media (max-width:820px) { .steps { grid-template-columns:1fr; } }
  .step { background:var(--panel); border:1px solid var(--hair); border-radius:16px; padding:18px 20px; }
@@ -170,6 +176,10 @@ TEMPLATE = r"""<!doctype html>
         <code>build/</code> and the page in <code>docs/</code>.</p>
     </div>
     <input type="file" id="file" multiple hidden>
+  </div>
+  <div class="live" id="live" hidden>
+    <p id="status"></p>
+    <button class="runbtn" id="runsample" type="button">Run the 132-document sample</button>
   </div>
 
   <div class="steps">
@@ -267,27 +277,109 @@ TEMPLATE = r"""<!doctype html>
   root.classList.add('js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // drop zone: honest about being a recording
+  // drop zone: posts to the endpoint when this page is served, explains itself when opened from disk
   var drop = document.getElementById('drop');
   var picked = document.getElementById('picked');
   var cmd = document.getElementById('cmd');
   var input = document.getElementById('file');
-  function show(files) {
+  var live = document.getElementById('live');
+  var status = document.getElementById('status');
+  var runsample = document.getElementById('runsample');
+  var SERVED = location.protocol === 'http:' || location.protocol === 'https:';
+  var MAX_FILES = 8;
+  var pile = document.getElementById('pile');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function say(msg) { status.textContent = msg || ''; }
+  function busy(on, msg) {
+    runsample.disabled = on;
+    say(msg);
+  }
+
+  if (SERVED) {
+    live.hidden = false;
+    document.querySelector('.drop h2').textContent = 'Drop documents here';
+    document.querySelector('.drop p').textContent =
+      'PDF, scanned or digital. Processed on this machine and deleted straight after.';
+  }
+
+  function row(d, i) {
+    return '<li class="doc" data-status="' + d.status + '" style="--i:' + i + '">' +
+      '<span class="dot" aria-hidden="true"></span>' +
+      '<span class="docid">' + esc(d.id) + '</span>' +
+      '<span class="type">' + esc(d.type) + '</span>' +
+      '<span class="verdict">' + esc(d.note) + '</span></li>';
+  }
+
+  function paint(r) {
+    pile.innerHTML = r.docs.map(row).join('');
+    var keys = ['applies', 'needs', 'ruled'];
+    document.querySelectorAll('[data-count]').forEach(function (el, i) {
+      if (r[keys[i]] !== undefined) el.setAttribute('data-count', r[keys[i]]);
+    });
+    var list = document.querySelector('.panel .list');
+    if (list && r.top_applies && r.top_applies.length) {
+      list.innerHTML = r.top_applies.map(function (p) {
+        return '<li><strong>' + esc(p[0]) + '</strong><span>' + esc(p[1]) + '</span></li>';
+      }).join('');
+    }
+    document.querySelector('.panel h3').textContent =
+      'The pile, ' + r.docs.length + ' documents just processed';
+    played = false;
+    start();
+  }
+
+  function call(opts, label) {
+    busy(true, label);
+    fetch('/api/run', opts)
+      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
+      .then(function (out) {
+        if (!out.ok) { busy(false, out.j.error || 'that did not work'); return; }
+        busy(false, 'Done in ' + out.j.ms + ' ms. ' + out.j.review + ' of ' + out.j.docs.length +
+          ' need a human.');
+        paint(out.j);
+      })
+      .catch(function () { busy(false, 'the server did not answer. Is it still running?'); });
+  }
+
+  function send(files) {
+    if (!files || !files.length) return;
+    var fd = new FormData();
+    var n = Math.min(files.length, MAX_FILES);
+    for (var i = 0; i < n; i++) fd.append('f', files[i]);
+    call({ method: 'POST', body: fd }, 'Processing ' + n + ' documents on this machine...');
+  }
+
+  function recording(files) {
     var names = Array.prototype.slice.call(files, 0, 6).map(function (f) { return f.name; });
     if (!names.length) return;
-    picked.textContent = 'Dropped: ' + names.join(', ') + (files.length > 6 ? ' and ' + (files.length - 6) + ' more' : '');
+    picked.textContent = 'Dropped: ' + names.join(', ') +
+      (files.length > 6 ? ' and ' + (files.length - 6) + ' more' : '');
     cmd.classList.add('show');
   }
+
+  runsample.addEventListener('click', function () {
+    call({ method: 'POST', headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({ source: 'corpus' }) },
+         'Running the 132-document sample...');
+  });
   drop.addEventListener('click', function () { input.click(); });
   drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') input.click(); });
-  input.addEventListener('change', function () { show(input.files); });
+  input.addEventListener('change', function () { SERVED ? send(input.files) : recording(input.files); });
   ['dragenter', 'dragover'].forEach(function (t) {
     drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); });
   });
   ['dragleave', 'drop'].forEach(function (t) {
     drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); });
   });
-  drop.addEventListener('drop', function (e) { if (e.dataTransfer) show(e.dataTransfer.files); });
+  drop.addEventListener('drop', function (e) {
+    if (!e.dataTransfer) return;
+    SERVED ? send(e.dataTransfer.files) : recording(e.dataTransfer.files);
+  });
 
   // section headings slide in rather than jump
   var reveals = document.querySelectorAll('.reveal');
@@ -307,15 +399,17 @@ TEMPLATE = r"""<!doctype html>
   var stage = document.getElementById('run');
   var played = false;
   var timers = [];
+  // interval, not requestAnimationFrame: rAF is paused in a background tab, which left the
+  // counters stuck at zero for anyone who opened the page and switched away
+  // wall-clock, not step-counted: a background tab clamps timers to one tick per second, so a
+  // fixed number of steps would crawl for half a minute instead of finishing
   function countUp(el, target, ms) {
-    var start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min(1, (ts - start) / ms);
+    var t0 = Date.now();
+    var tick = setInterval(function () {
+      var p = Math.min(1, (Date.now() - t0) / ms);
       el.textContent = Math.round(target * (0.2 + 0.8 * p));
-      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
-    }
-    requestAnimationFrame(step);
+      if (p >= 1) { clearInterval(tick); el.textContent = target; }
+    }, 40);
   }
   function play() {
     timers.forEach(clearTimeout); timers = [];

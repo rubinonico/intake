@@ -23,6 +23,9 @@ src/intake/
   plan.py            facts from documents (read / inferred / supplied) → predicates → workplan
   render_demo.py     the reader page: theme toggle, drop zone, reveals, numbers from build/metrics*.json
   eval.py            field-level scoring against ground truth
+  server.py          optional local endpoint: caps, token gate, temp-dir uploads
+  telemetry.py       per-event counts for the dashboard; no IPs, no filenames
+  kpi.py             the /kpi dashboard page, one file, no chart library
   strategy/parse.py  Markdown → SQLite, rules only, byte-reproducible
   strategy/predicates.py  15 eligibility predicates → True / False / None + reason
 data/sample/         8 committed PDFs: one per form type, one scan, one unreadable
@@ -65,13 +68,17 @@ the decomposition that matters: recall 1.00 on unreadable documents, **0.00** on
 transpositions. The reliability table is in `RESULTS.md`. A hosted decision endpoint is not
 wired in — the demo needs no key.
 
+## Endpoint
+
+`python -m intake.server` serves `docs/index.html` and three routes: `/api/health`, `/api/run` (JSON `{"source":"corpus"}` or multipart PDFs when `--allow-upload`), and `/kpi?token=...`. Caps are 8 files, 16 MB, 40 pages, 12 runs a minute per client. The corpus result is computed once and cached in memory; uploads run per request. Both reuse `triage.decide` and `plan.build`, so the endpoint and the CLI cannot disagree.
+
 ## Tests
 
 ```
 PYTHONPATH=src python -m unittest discover -s tests
 ```
 
-Store shape (405 / 11 / citation on every row / 50 promoted), all 15 predicates resolving to real
+20 tests. Endpoint: token gate on the dashboard, corpus run returning 132 documents, multipart upload of two PDFs, non-PDF refused, oversize refused before the body is read, uploads refused by default, telemetry holding counts but no IP or filename column. Store shape (405 / 11 / citation on every row / 50 promoted), all 15 predicates resolving to real
 rows, empty facts producing zero decisions, no invented value on any unreadable field, OCR path
 actually exercised by the scanned sample, `magi` never derived, withholding bridged, the coverage
 line present, all three outcome lists non-empty, and the page containing its own limits while

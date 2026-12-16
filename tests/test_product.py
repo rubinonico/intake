@@ -1,4 +1,8 @@
 """Invariants for the merged product. python -m unittest discover -s tests"""
+# the server writes telemetry to a throwaway file, never the operator's real one
+import os, tempfile
+os.environ["INTAKE_TELEMETRY"] = os.path.join(tempfile.gettempdir(), "intake-test-telemetry.sqlite")
+
 import json
 import re
 import sqlite3
@@ -110,7 +114,143 @@ class FrontEnd(unittest.TestCase):
         # the animated page: a replay control, no em dashes (stop-slop), and no cards-by-numbers
         self.assertIn('id="replay"', html)
         self.assertEqual(html.count("—"), 0, "em dash on the reader page")
-        self.assertEqual(html.count('class="doc"'), 8)
+        import json as _json, re as _re
+        payload = _json.loads(_re.search(r"window\.__intake = (\{.*?\});", html, _re.S).group(1))
+        self.assertEqual(len(payload["docs"]), 8)
+        self.assertEqual(payload["filed"] + payload["review"], 8)
+
+
+class Endpoint(unittest.TestCase):
+    """The optional local server: caps, gates and what it refuses."""
+
+    @classmethod
+    def setUpClass(cls):
+        import threading
+        from intake import server as srv
+        cls.srv = srv
+        cls.token = "test-token-xyz"
+        srv.Handler.token = cls.token
+        cls.httpd = srv.Server(("127.0.0.1", 0), srv.Handler)
+        cls.httpd.allow_upload = True
+        cls.port = cls.httpd.server_address[1]
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base = f"http://127.0.0.1:{cls.port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+
+    def _get(self, path, headers=None):
+        import urllib.request, urllib.error
+        req = urllib.request.Request(self.base + path, headers=headers or {})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.status, r.read(), dict(r.headers)
+        except urllib.error.HTTPError as e:
+            return e.code, e.read(), dict(e.headers)
+
+    def _post(self, path, body, ctype):
+        import urllib.request, urllib.error
+        req = urllib.request.Request(self.base + path, data=body,
+                                     headers={"Content-Type": ctype}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read()
+
+    def test_page_and_health(self):
+        code, body, headers = self._get("/")
+        self.assertEqual(code, 200)
+        self.assertIn(b"Drop documents here", body)
+        self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
+        self.assertIn("frame-ancestors", headers.get("Content-Security-Policy", ""))
+        code, body, _ = self._get("/api/health")
+        self.assertEqual(code, 200)
+        self.assertIn(b'"ok": true', body)
+
+    def test_dashboard_requires_the_token(self):
+        self.assertEqual(self._get("/kpi")[0], 401)
+        self.assertEqual(self._get("/kpi?token=wrong")[0], 401)
+        code, body, _ = self._get(f"/kpi?token={self.token}")
+        self.assertEqual(code, 200)
+        self.assertIn(b"page views", body)
+
+    def test_corpus_run_is_real(self):
+        import json
+        code, body = self._post("/api/run", b'{"source":"corpus"}', "application/json")
+        self.assertEqual(code, 200)
+        d = json.loads(body)
+        self.assertEqual(len(d["docs"]), 132)
+        self.assertEqual(d["filed"] + d["review"], 132)
+        self.assertTrue(d["top_applies"])
+
+    def test_unknown_source_is_refused(self):
+        code, _ = self._post("/api/run", b'{"source":"/etc/passwd"}', "application/json")
+        self.assertEqual(code, 400)
+
+    def _multipart(self, files):
+        import uuid
+        boundary = uuid.uuid4().hex
+        out = b""
+        for name, data in files:
+            out += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"f\"; "
+                    f"filename=\"{name}\"\r\nContent-Type: application/pdf\r\n\r\n").encode()
+            out += data + b"\r\n"
+        out += f"--{boundary}--\r\n".encode()
+        return out, f"multipart/form-data; boundary={boundary}"
+
+    def test_upload_two_pdfs(self):
+        import json
+        pdf = (config.SAMPLE / "W2-002.pdf").read_bytes()
+        body, ctype = self._multipart([("W2-002.pdf", pdf), ("copy.pdf", pdf)])
+        code, raw = self._post("/api/run", body, ctype)
+        self.assertEqual(code, 200)
+        d = json.loads(raw)
+        self.assertEqual(d["mode"], "upload")
+        self.assertEqual(len(d["docs"]), 2)
+
+    def test_non_pdf_is_refused(self):
+        body, ctype = self._multipart([("payload.txt", b"not a pdf at all")])
+        code, raw = self._post("/api/run", body, ctype)
+        self.assertEqual(code, 400)
+        self.assertIn(b"no PDF", raw)
+
+    def test_oversize_is_refused_before_reading(self):
+        import socket
+        s = socket.create_connection(("127.0.0.1", self.port), timeout=10)
+        s.sendall(b"POST /api/run HTTP/1.0\r\nContent-Type: application/json\r\n"
+                  b"Content-Length: 99999999\r\n\r\n")
+        head = s.recv(200)
+        s.close()
+        self.assertIn(b"413", head)
+
+    def test_uploads_off_is_the_default(self):
+        import json
+        self.assertFalse(self.srv.Server.allow_upload)
+        self.httpd.allow_upload = False
+        try:
+            body, ctype = self._multipart([("a.pdf", (config.SAMPLE / "W2-002.pdf").read_bytes())])
+            code, raw = self._post("/api/run", body, ctype)
+            self.assertEqual(code, 403)
+            self.assertIn(b"uploads are off", raw)
+        finally:
+            self.httpd.allow_upload = True
+
+    def test_telemetry_holds_counts_not_identifiers(self):
+        from intake import telemetry
+        s = telemetry.summary()
+        self.assertGreaterEqual(s["views"], 1)
+        self.assertGreaterEqual(s["runs"], 1)
+        con = telemetry._connect()
+        try:
+            cols = [r[1] for r in con.execute("PRAGMA table_info(events)")]
+        finally:
+            con.close()
+        self.assertNotIn("ip", cols)
+        self.assertNotIn("filename", cols)
+        self.assertNotIn("path", cols)
 
 
 if __name__ == "__main__":

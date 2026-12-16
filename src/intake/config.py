@@ -12,6 +12,7 @@ DOCS = ROOT / "docs"
 STORE = DATA / "strategy" / "tax_strategies.sqlite"
 GROUND_TRUTH = DATA / "synthetic" / "ground_truth.json"
 SAMPLE = DATA / "sample"
+CORPUS = DATA / "corpus"
 
 # Deliberately, visibly fictional: a synthetic corpus must not carry a real person's name and
 # address into a public repository.

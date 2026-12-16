@@ -87,6 +87,14 @@ TEMPLATE = r"""<!doctype html>
    font:inherit; font-size:14px; padding:9px 16px; border-radius:999px; cursor:pointer; }
  .runbtn:hover { border-color:var(--accent); color:var(--accent); }
  .runbtn[disabled] { opacity:.5; cursor:default; }
+ .terms { max-width:560px; margin:16px auto 0; text-align:left; font-size:13.5px;
+   color:var(--muted); }
+ .terms label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+ .terms input { margin:2px 0 0; accent-color:var(--accent); width:15px; height:15px; flex:none; }
+ .terms details { margin:8px 0 0 25px; }
+ .terms summary { cursor:pointer; color:var(--accent); font-size:13px; }
+ .terms p { font-size:13px; line-height:1.55; margin:8px 0 0; }
+ .drop[aria-disabled="true"] { opacity:.55; cursor:not-allowed; }
  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:22px 0 0; }
  @media (max-width:820px) { .steps { grid-template-columns:1fr; } }
  .step { background:var(--panel); border:1px solid var(--hair); border-radius:16px; padding:18px 20px; }
@@ -182,6 +190,22 @@ TEMPLATE = r"""<!doctype html>
     <button class="runbtn" id="runsample" type="button">Run the 132-document sample</button>
   </div>
 
+  <div class="terms">
+    <label for="ack">
+      <input type="checkbox" id="ack">
+      <span>I understand @@PRODUCT@@ is an educational project, not a tax service, and I will not
+      put anyone's real tax documents through it.</span>
+    </label>
+    <details>
+      <summary>Terms</summary>
+      <p>@@PRODUCT@@ is a portfolio project written by one person. It is not tax advice, not a
+      bookkeeping system and not a compliance control. Every document in the demonstration is
+      synthetic. Do not upload a real W-2, 1099, K-1 or anything else that identifies a person:
+      this code has no security review, no retention policy and no audit trail, and no warranty of
+      any kind. Use of this software is at your own risk, under the MIT licence.</p>
+    </details>
+  </div>
+
   <div class="steps">
     <div class="step"><b>1. Read</b><span>Digital PDFs are read directly. Scans go through OCR on
       the same machine, with no upload.</span></div>
@@ -233,6 +257,7 @@ TEMPLATE = r"""<!doctype html>
       <tr><td>Two-digit errors caught</td><td class="num">@@M_TRANS@@</td><td class="num">@@M_TRANS@@</td></tr>
     </tbody>
   </table>
+  <p class="reveal">@@EXTERNAL@@</p>
   <p class="reveal" style="margin-top:18px">The last row is the honest one. @@PRODUCT@@ cannot see a
     number that is wrong but looks normal, because the document agrees with itself. Catching that
     needs a second source: the payroll register, the 941, an IRS transcript, or last year's return.
@@ -287,6 +312,20 @@ TEMPLATE = r"""<!doctype html>
   var runsample = document.getElementById('runsample');
   var SERVED = location.protocol === 'http:' || location.protocol === 'https:';
   var MAX_FILES = 8;
+  var ack = document.getElementById('ack');
+  var TERMS_KEY = 'intake-terms';
+  try { ack.checked = localStorage.getItem(TERMS_KEY) === '1'; } catch (e) {}
+
+  function gate() {
+    if (!SERVED) { drop.setAttribute('aria-disabled', 'false'); return; }
+    drop.setAttribute('aria-disabled', ack.checked ? 'false' : 'true');
+    if (!ack.checked) say('Acknowledge the terms above to use the drop zone.');
+  }
+  ack.addEventListener('change', function () {
+    try { localStorage.setItem(TERMS_KEY, ack.checked ? '1' : '0'); } catch (e) {}
+    if (ack.checked) say('');
+    gate();
+  });
   var pile = document.getElementById('pile');
 
   function esc(s) {
@@ -302,6 +341,7 @@ TEMPLATE = r"""<!doctype html>
 
   if (SERVED) {
     live.hidden = false;
+    gate();
     document.querySelector('.drop h2').textContent = 'Drop documents here';
     document.querySelector('.drop p').textContent =
       'PDF, scanned or digital. Processed on this machine and deleted straight after.';
@@ -348,7 +388,9 @@ TEMPLATE = r"""<!doctype html>
 
   function send(files) {
     if (!files || !files.length) return;
+    if (SERVED && !ack.checked) { say('Acknowledge the terms above first.'); return; }
     var fd = new FormData();
+    fd.append('ack', '1');
     var n = Math.min(files.length, MAX_FILES);
     for (var i = 0; i < n; i++) fd.append('f', files[i]);
     call({ method: 'POST', body: fd }, 'Processing ' + n + ' documents on this machine...');
@@ -367,7 +409,10 @@ TEMPLATE = r"""<!doctype html>
            body: JSON.stringify({ source: 'corpus' }) },
          'Running the 132-document sample...');
   });
-  drop.addEventListener('click', function () { input.click(); });
+  drop.addEventListener('click', function () {
+    if (SERVED && !ack.checked) { say('Acknowledge the terms above first.'); return; }
+    input.click();
+  });
   drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') input.click(); });
   input.addEventListener('change', function () { SERVED ? send(input.files) : recording(input.files); });
   ['dragenter', 'dragover'].forEach(function (t) {
@@ -378,6 +423,7 @@ TEMPLATE = r"""<!doctype html>
   });
   drop.addEventListener('drop', function (e) {
     if (!e.dataTransfer) return;
+    if (SERVED && !ack.checked) { say('Acknowledge the terms above first.'); return; }
     SERVED ? send(e.dataTransfer.files) : recording(e.dataTransfer.files);
   });
 
@@ -464,6 +510,19 @@ def _memo_lines(memo, name, limit=6):
     return out
 
 
+def external_line():
+    """One sentence from the second corpus, or nothing if it has not been run."""
+    try:
+        ext = json.loads((config.BUILD / "external_irs.json").read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    return (f"On {ext['documents']:,} real IRS documents from another source, "
+            f"{ext['false_matches']} of {ext['non_form_documents']:,} documents that are not "
+            f"forms were still given a form type, which is "
+            f"{ext['false_match_rate_on_non_forms']:.1%}. A form must prove its layout, not just "
+            f"mention its name, and that check is not built.")
+
+
 def _metrics(path, key):
     try:
         return json.loads(path.read_text(encoding="utf-8")).get(key)
@@ -543,6 +602,7 @@ def build(decisions_path, memo_path, out_path):
         "@@M_REFUSE@@": "24 of 24",
         "@@M_FALSE@@": "0",
         "@@M_TRANS@@": "0 of 12",
+        "@@EXTERNAL@@": external_line(),
         "@@PAYLOAD@@": json.dumps({"docs": docs, "filed": filed, "review": review,
                                    "applies": int(applies), "needs": int(needs),
                                    "ruled": int(ruled)}),

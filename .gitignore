@@ -5,3 +5,5 @@ raw/
 __pycache__/
 *.pyc
 .env
+data/external/*.parquet
+data/external/

@@ -190,10 +190,12 @@ class Endpoint(unittest.TestCase):
         code, _ = self._post("/api/run", b'{"source":"/etc/passwd"}', "application/json")
         self.assertEqual(code, 400)
 
-    def _multipart(self, files):
+    def _multipart(self, files, ack=True):
         import uuid
         boundary = uuid.uuid4().hex
         out = b""
+        if ack:
+            out += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"ack\"\r\n\r\n1\r\n").encode()
         for name, data in files:
             out += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"f\"; "
                     f"filename=\"{name}\"\r\nContent-Type: application/pdf\r\n\r\n").encode()
@@ -210,6 +212,13 @@ class Endpoint(unittest.TestCase):
         d = json.loads(raw)
         self.assertEqual(d["mode"], "upload")
         self.assertEqual(len(d["docs"]), 2)
+
+    def test_upload_without_acknowledgement_is_refused(self):
+        pdf = (config.SAMPLE / "W2-002.pdf").read_bytes()
+        body, ctype = self._multipart([("W2-002.pdf", pdf)], ack=False)
+        code, raw = self._post("/api/run", body, ctype)
+        self.assertEqual(code, 400)
+        self.assertIn(b"acknowledge", raw)
 
     def test_non_pdf_is_refused(self):
         body, ctype = self._multipart([("payload.txt", b"not a pdf at all")])

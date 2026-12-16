@@ -117,11 +117,16 @@ def parse_multipart(body, boundary):
         head, sep, data = chunk.partition(b"\r\n\r\n")
         if not sep:
             continue
-        name = "file"
+        field = "file"
+        f = re.search(rb'name="([^"]*)"', head)
+        if f:
+            field = f.group(1).decode("utf-8", "replace")
+        filename = ""
         m = re.search(rb'filename="([^"]*)"', head)
         if m:
-            name = m.group(1).decode("utf-8", "replace")
-        out.append((name, data[:-2] if data.endswith(b"\r\n") else data))
+            filename = m.group(1).decode("utf-8", "replace")
+        payload = data[:-2] if data.endswith(b"\r\n") else data
+        out.append((field, filename, payload))
     return out
 
 
@@ -249,7 +254,10 @@ class Handler(BaseHTTPRequestHandler):
                 m = re.search(r"boundary=([^;]+)", ctype)
                 if not m:
                     return self._send(400, "no boundary")
-                files = [(n, d) for n, d in parse_multipart(body, m.group(1).strip('"').encode())
+                parts = parse_multipart(body, m.group(1).strip('"').encode())
+                if not any(f == "ack" and d.strip() == b"1" for f, _n, d in parts):
+                    return self._json(400, {"error": "acknowledge the terms first"})
+                files = [(n or f"doc{i}.pdf", d) for i, (f, n, d) in enumerate(parts)
                          if looks_like_pdf(d)]
                 if not files:
                     return self._json(400, {"error": "no PDF in the request"})

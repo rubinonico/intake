@@ -110,3 +110,36 @@ never touched during development. It is not built.
 - No handwriting, rotated scans, or multi-column layouts.
 - 15 of 405 strategies machine-evaluated; the rest are browsable only.
 - No tax computation: no brackets, no phase-outs, no state conformity.
+
+## Second corpus: 2,885 real IRS documents, written by someone else
+
+`data/external/eval_external.py`, on `huggingface.co/datasets/TrevorJS/irs-forms` (IRS forms,
+instructions and publications, text layer, public domain). This is the second corpus that the
+first section says is missing. It carries no labels for our fields, so it cannot measure
+extraction. It can measure whether the classifier names things that are not forms.
+
+| measure | result |
+|---|---|
+| documents | 2885 |
+| forms / instructions / publications / other | 1085 / 404 / 1374 / 22 |
+| named as one of the six types | 231 |
+| **non-form documents wrongly named** | **225 of 2876 (7.82%)** |
+| wrongly named as W-2 | 181 |
+| wrongly named as K-1 | 35 |
+| instruction sheets named | 59 |
+| publication sheets named | 21 |
+| recall on the real forms this project claims to read | W-2 6 of 6, 1099-DIV 0 of 1, 1099-INT 0 of 1, 1099-NEC 0 of 1 |
+
+**What it says.** The classifier is eager. On 2,876 real documents that are not the six forms, it
+named 225 of them anyway, 7.8 percent, and 181 of those were labelled W-2. The W-2 instructions
+sheet mentions "Form W-2" on nearly every page, and label matching cannot tell a form from its
+instructions. It also misses the real 1099 layouts entirely: three real 1099 forms, three misses.
+The n on those is one per type, so treat it as a signal, not a rate.
+
+**What it does not say.** These are IRS PDFs with a text layer, not client documents, and the
+recall figures rest on six real W-2 forms. The corpus has no field-level truth, so nothing here
+measures extraction quality.
+
+**What to do about it.** Require a layout anchor, not a label: a form must carry its own box
+numbering in the expected places before the type is assigned, otherwise it goes to review. That is
+the next change, and it is not built.

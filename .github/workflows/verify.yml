@@ -3,6 +3,10 @@ name: verify
 # One command, both operating systems, the two Python versions the code claims to run on.
 # `python verify.py` rebuilds the corpus artefacts, regenerates the page, and fails when any figure
 # on the page has no artefact behind it.
+#
+# This matrix is also the only honest guard on the 3.11 grammar. A backslash inside an f-string
+# expression is legal from 3.12 and a SyntaxError before it, and `ast.parse(feature_version=(3,11))`
+# does NOT catch it: it parsed the offending commit cleanly. Do not replace this with a local check.
 
 on:
   push:

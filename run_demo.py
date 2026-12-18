@@ -15,12 +15,15 @@ try:
 except ImportError as exc:
     # the preflight below cannot run if the import itself fails, and this is the first wall a
     # stranger hits: `python run_demo.py` with the system interpreter instead of the venv.
-    exe = ".venv\\Scripts\\python.exe" if sys.platform == "win32" else ".venv/bin/python"
+    win = sys.platform == "win32"
+    exe = ".venv\\Scripts\\python.exe" if win else ".venv/bin/python"
+    act = "  .venv\\Scripts\\activate" if win else "  source .venv/bin/activate"
+    # built outside the f-strings: a backslash inside an f-string expression is a syntax error
+    # before Python 3.12, and this file has to parse on 3.10+
     sys.exit(f"{exc.name} is not installed for this interpreter ({sys.executable}).\n\n"
              f"Run it with the project's own:\n  {exe} run_demo.py\n"
-             f"or activate the venv first and it will be on PATH:\n"
-             f"  {'  .venv\\Scripts\\activate' if sys.platform == 'win32' else '  source .venv/bin/activate'}\n"
-             f"If there is no .venv yet: python -m venv .venv, then pip install -r requirements.txt")
+             f"or activate the venv first and it will be on PATH:\n{act}\n"
+             "If there is no .venv yet: python -m venv .venv, then pip install -r requirements.txt")
 
 
 def main():

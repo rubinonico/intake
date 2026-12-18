@@ -1,8 +1,9 @@
 # Intake, for a hiring manager
 
-**Documents in, questions out.** Drop a folder of tax documents. Each one comes back identified and
-filed, or set aside for a person. The same run lists which tax positions apply, which need one more
-fact, and which are ruled out.
+**A folder of client tax documents goes in. Intake identifies each one (W-2, 1099-INT, 1099-NEC,
+1099-DIV, K-1, charitable receipt), files it into a workpaper slot, and refuses to guess any number
+it cannot read: that document goes to a person instead. What the documents prove becomes a workplan
+of which tax positions apply, which need one more fact from the client, and which are ruled out.**
 
 Synthetic documents only. No real taxpayer data anywhere in this repository.
 

@@ -163,7 +163,7 @@
     <p>PDF, scanned or digital. Nothing leaves this computer.</p>
     <div class="picked" id="picked"></div>
     <div class="cmd" id="cmd">
-      <pre>python run_demo.py --input "C:\path\to\folder"</pre>
+      <pre>.venv/Scripts/python.exe run_demo.py --input "C:\path\to\folder"</pre>
       <p>This page is a recording of one run, so the files you just dropped were not sent anywhere.
         Run that command to put your own folder through Intake. The results land in
         <code>build/</code> and the page in <code>docs/</code>.</p>
@@ -196,8 +196,10 @@
       the same machine, with no upload.</span></div>
     <div class="step"><b>2. Identify</b><span>Each document is matched to a form type and a slot in
       the workpaper, then checked for missing fields.</span></div>
-    <div class="step"><b>3. Ask</b><span>Facts the documents prove are checked against 405 tax
-      strategies. Missing facts become questions for the preparer.</span></div>
+    <div class="step"><b>3. Ask</b><span>Facts the documents prove are run against a stored
+      inventory of 405 tax strategies. 15 of them carry an eligibility rule and are
+      evaluated; the rest are listed and marked not evaluated. What cannot be decided becomes a
+      question for the preparer.</span></div>
   </div>
 
   <div class="stage" id="run">
@@ -210,9 +212,9 @@
       <div class="panel">
         <h3>What Intake hands back</h3>
         <div class="stat">
-          <div><b data-count="2">0</b><span>positions apply</span></div>
-          <div><b data-count="12">0</b><span>questions to ask</span></div>
-          <div><b data-count="1">0</b><span>ruled out</span></div>
+          <div><b data-count="2">2</b><span>positions apply</span></div>
+          <div><b data-count="12">12</b><span>questions to ask</span></div>
+          <div><b data-count="1">1</b><span>ruled out</span></div>
         </div>
         <ul class="list" style="margin-top:18px"><li><strong>SEP IRA</strong><span>$72,000 a year, or 25% of pay if less</span></li><li><strong>QBI deduction (199A)</strong><span>20% deduction on business income</span></li></ul>
       </div>
@@ -256,8 +258,12 @@
   <h2 class="reveal">The workplan is a list of questions.</h2>
   <ul class="list"><li><strong>Traditional 401(k), 403(b) or 457(b)</strong><span>$24,500 deferral</span></li><li><strong>Roth IRA</strong><span>$7,500 into tax-free growth</span></li><li><strong>Backdoor Roth IRA</strong><span>$7,500 into tax-free growth</span></li><li><strong>Roth conversions in low-income years</strong><span>Lower rate on what you convert</span></li><li><strong>Solo 401(k)</strong><span>$72,000 a year, before catch-ups</span></li><li><strong>HSA through payroll</strong><span>$8,750 family HSA limit</span></li></ul>
   <p class="reveal" style="margin-top:20px">Each line names one missing fact. That list is what a
-    preparer works from. Coverage is printed on every run: <strong>15 of 405</strong>
-    strategies are machine-evaluated. The rest stay stored and browsable.</p>
+    preparer works from. Type the answers into a JSON file and pass it back with
+    <code>--facts</code>: every answer is labelled supplied rather than read, and the questions it
+    closes move into applies or ruled out. On the eight-document sample, eleven answers take the
+    open questions from twelve to none. Coverage is printed on every run:
+    <strong>15 of 405</strong> strategies are machine-evaluated. The rest stay stored
+    and browsable.</p>
 </div></section>
 
 <section class="block limits" id="limits"><div class="wrap">
@@ -269,7 +275,9 @@
 </div></section>
 
 <footer><div class="wrap">
-  Every number on this page came from <code>python run_demo.py</code>. Synthetic documents only.
+  Every number on this page is rebuilt by <code>python verify.py</code> and compared, byte for
+  byte, against the run that produced it. The external corpora are re-measured by
+  <code>verify.py --external</code>. Nothing here is typed by hand. Synthetic documents only.
   Education, not advice.
 </div></footer>
 

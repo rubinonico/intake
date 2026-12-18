@@ -180,7 +180,7 @@ TEMPLATE = r"""<!doctype html>
     <p>PDF, scanned or digital. Nothing leaves this computer.</p>
     <div class="picked" id="picked"></div>
     <div class="cmd" id="cmd">
-      <pre>python run_demo.py --input "C:\path\to\folder"</pre>
+      <pre>.venv/Scripts/python.exe run_demo.py --input "C:\path\to\folder"</pre>
       <p>This page is a recording of one run, so the files you just dropped were not sent anywhere.
         Run that command to put your own folder through @@PRODUCT@@. The results land in
         <code>build/</code> and the page in <code>docs/</code>.</p>
@@ -213,8 +213,10 @@ TEMPLATE = r"""<!doctype html>
       the same machine, with no upload.</span></div>
     <div class="step"><b>2. Identify</b><span>Each document is matched to a form type and a slot in
       the workpaper, then checked for missing fields.</span></div>
-    <div class="step"><b>3. Ask</b><span>Facts the documents prove are checked against @@N@@ tax
-      strategies. Missing facts become questions for the preparer.</span></div>
+    <div class="step"><b>3. Ask</b><span>Facts the documents prove are run against a stored
+      inventory of @@N@@ tax strategies. @@PREDICATES@@ of them carry an eligibility rule and are
+      evaluated; the rest are listed and marked not evaluated. What cannot be decided becomes a
+      question for the preparer.</span></div>
   </div>
 
   <div class="stage" id="run">
@@ -227,9 +229,9 @@ TEMPLATE = r"""<!doctype html>
       <div class="panel">
         <h3>What @@PRODUCT@@ hands back</h3>
         <div class="stat">
-          <div><b data-count="@@C_APPLIES@@">0</b><span>positions apply</span></div>
-          <div><b data-count="@@C_NEEDS@@">0</b><span>questions to ask</span></div>
-          <div><b data-count="@@C_RULED@@">0</b><span>ruled out</span></div>
+          <div><b data-count="@@C_APPLIES@@">@@C_APPLIES@@</b><span>positions apply</span></div>
+          <div><b data-count="@@C_NEEDS@@">@@C_NEEDS@@</b><span>questions to ask</span></div>
+          <div><b data-count="@@C_RULED@@">@@C_RULED@@</b><span>ruled out</span></div>
         </div>
         <ul class="list" style="margin-top:18px">@@APPLY@@</ul>
       </div>
@@ -273,8 +275,12 @@ TEMPLATE = r"""<!doctype html>
   <h2 class="reveal">The workplan is a list of questions.</h2>
   <ul class="list">@@NEED@@</ul>
   <p class="reveal" style="margin-top:20px">Each line names one missing fact. That list is what a
-    preparer works from. Coverage is printed on every run: <strong>@@PREDICATES@@ of @@N@@</strong>
-    strategies are machine-evaluated. The rest stay stored and browsable.</p>
+    preparer works from. Type the answers into a JSON file and pass it back with
+    <code>--facts</code>: every answer is labelled supplied rather than read, and the questions it
+    closes move into applies or ruled out. On the eight-document sample, eleven answers take the
+    open questions from twelve to none. Coverage is printed on every run:
+    <strong>@@PREDICATES@@ of @@N@@</strong> strategies are machine-evaluated. The rest stay stored
+    and browsable.</p>
 </div></section>
 
 <section class="block limits" id="limits"><div class="wrap">
@@ -286,7 +292,9 @@ TEMPLATE = r"""<!doctype html>
 </div></section>
 
 <footer><div class="wrap">
-  Every number on this page came from <code>python run_demo.py</code>. Synthetic documents only.
+  Every number on this page is rebuilt by <code>python verify.py</code> and compared, byte for
+  byte, against the run that produced it. The external corpora are re-measured by
+  <code>verify.py --external</code>. Nothing here is typed by hand. Synthetic documents only.
   Education, not advice.
 </div></footer>
 

@@ -1,0 +1,10 @@
+# The generated page is compared byte for byte on Windows and on Ubuntu, so its line endings have
+# to be decided by the file rather than by the machine that happened to write it. Without this the
+# Windows commit carries CRLF, Ubuntu regenerates LF, and verify.py reports drift that is only a
+# newline.
+docs/index.html text eol=lf
+
+*.jpg binary
+*.pdf binary
+*.parquet binary
+*.sqlite binary

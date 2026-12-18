@@ -675,5 +675,5 @@ def build(decisions_path, memo_path, out_path):
     page = TEMPLATE
     for k, v in subs.items():
         page = page.replace(k, v)
-    out_path.write_text(page, encoding="utf-8")
+    out_path.write_text(page, encoding="utf-8", newline="\n")
     return out_path

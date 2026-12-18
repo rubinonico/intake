@@ -10,7 +10,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from intake import config, plan, render_demo, triage  # noqa: E402
+try:
+    from intake import config, plan, render_demo, triage  # noqa: E402
+except ImportError as exc:
+    # the preflight below cannot run if the import itself fails, and this is the first wall a
+    # stranger hits: `python run_demo.py` with the system interpreter instead of the venv.
+    exe = ".venv\\Scripts\\python.exe" if sys.platform == "win32" else ".venv/bin/python"
+    sys.exit(f"{exc.name} is not installed for this interpreter ({sys.executable}).\n\n"
+             f"Run it with the project's own:\n  {exe} run_demo.py\n"
+             f"or activate the venv first and it will be on PATH:\n"
+             f"  {'  .venv\\Scripts\\activate' if sys.platform == 'win32' else '  source .venv/bin/activate'}\n"
+             f"If there is no .venv yet: python -m venv .venv, then pip install -r requirements.txt")
 
 
 def main():

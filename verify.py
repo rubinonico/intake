@@ -68,7 +68,7 @@ def check_corpus():
             return fail("data/corpus/", (r.stderr or r.stdout).strip().splitlines()[-1:])
     decisions = BUILD / "verify_decisions_full.jsonl"
     with decisions.open("w", encoding="utf-8") as fh:
-        for f in sorted(corpus.glob("*.pdf")):
+        for f in sorted(corpus.glob("*.pdf"), key=lambda p: p.name):
             fh.write(json.dumps(triage.decide(f)) + "\n")
     fresh_path = BUILD / "verify_metrics.json"
     try:
@@ -101,7 +101,7 @@ def check_ocr():
     triage.FORCE_OCR = True
     decisions = BUILD / "verify_decisions_ocr.jsonl"
     with decisions.open("w", encoding="utf-8") as fh:
-        for f in sorted(corpus.glob("*.pdf")):
+        for f in sorted(corpus.glob("*.pdf"), key=lambda p: p.name):
             fh.write(json.dumps(triage.decide(f)) + "\n")
     triage.FORCE_OCR = False
     fresh_path = BUILD / "verify_metrics_ocr.json"
@@ -188,7 +188,7 @@ def artefact_numbers():
     that is in neither is still a finding.
     """
     out = set()
-    for p in sorted(BUILD.glob("*.json")):
+    for p in sorted(BUILD.glob("*.json"), key=lambda p: p.name):
         try:
             _numbers(read_json(p), out)
         except Exception:

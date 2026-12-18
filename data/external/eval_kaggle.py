@@ -107,7 +107,7 @@ def source_files(zf, n):
         picked = pool[::step][:n]
         return [(k, zf.read(names[k])) for k in picked], noise, truth_for
 
-    cached = sorted(WORK.glob("*.jpg"))
+    cached = sorted(WORK.glob("*.jpg"), key=lambda p: p.name)
     if not cached:
         raise SystemExit(
             f"no sample: neither {INNER_ZIP} nor {WORK}/*.jpg exists. Re-download with:\n"
@@ -138,7 +138,7 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     zf = zipfile.ZipFile(INNER_ZIP) if INNER_ZIP.exists() else None
     if zf is None:
-        print(f"using the {len(sorted(WORK.glob('*.jpg')))} copies already unpacked in {WORK}")
+        print(f"using the {len(sorted(WORK.glob('*.jpg'), key=lambda p: p.name))} copies already unpacked in {WORK}")
     files, noise, truth_for = source_files(zf, args.n)
 
     results = []

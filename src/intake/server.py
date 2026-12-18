@@ -83,7 +83,7 @@ def _run(paths, mode):
 def run_corpus():
     with _lock:
         if _state["corpus"] is None:
-            paths = sorted(config.CORPUS.glob("*.pdf"))
+            paths = sorted(config.CORPUS.glob("*.pdf"), key=lambda p: p.name)
             if not paths:
                 raise RuntimeError("no corpus on disk; run data/synthetic/gen_corpus.py")
             _state["corpus"] = _run(paths, "corpus")

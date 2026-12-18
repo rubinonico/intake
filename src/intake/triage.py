@@ -242,7 +242,7 @@ def main():
     global FORCE_OCR
     FORCE_OCR = a.ocr
     t = Path(a.target)
-    files = sorted(t.glob("*.pdf")) if t.is_dir() else [t]
+    files = sorted(t.glob("*.pdf"), key=lambda p: p.name) if t.is_dir() else [t]
     out = Path(a.out)
     # two concurrent runs share one path and the loser silently wins: refuse rather than clobber
     if out.exists() and not a.force:

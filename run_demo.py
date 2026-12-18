@@ -36,7 +36,7 @@ def main():
     if "--facts" in sys.argv:
         facts_path = Path(sys.argv[sys.argv.index("--facts") + 1])
         supplied = json.loads(facts_path.read_text(encoding="utf-8"))
-    files = sorted(src.glob("*.pdf"))
+    files = sorted(src.glob("*.pdf"), key=lambda p: p.name)
     if not files:
         sys.exit(f"no PDF documents in {src}")
 

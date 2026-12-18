@@ -47,7 +47,7 @@ class Pipeline(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         config.BUILD.mkdir(exist_ok=True)
-        cls.recs = [triage.decide(f) for f in sorted(config.SAMPLE.glob("*.pdf"))]
+        cls.recs = [triage.decide(f) for f in sorted(config.SAMPLE.glob("*.pdf"), key=lambda p: p.name)]
         cls.decisions = config.BUILD / "test_decisions.jsonl"
         with open(cls.decisions, "w", encoding="utf-8") as fh:
             for r in cls.recs:
@@ -96,7 +96,7 @@ class FrontEnd(unittest.TestCase):
         config.BUILD.mkdir(exist_ok=True)
         cls.dec = config.BUILD / "fe_decisions.jsonl"
         with open(cls.dec, "w", encoding="utf-8") as fh:
-            for f in sorted(config.SAMPLE.glob("*.pdf")):
+            for f in sorted(config.SAMPLE.glob("*.pdf"), key=lambda p: p.name):
                 fh.write(json.dumps(triage.decide(f)) + "\n")
         cls.memo = config.BUILD / "fe_memo.md"
         plan.build(cls.dec, cls.memo)
@@ -385,7 +385,7 @@ class SuppliedFacts(unittest.TestCase):
         config.BUILD.mkdir(exist_ok=True)
         cls.dec = config.BUILD / "sf_decisions.jsonl"
         with open(cls.dec, "w", encoding="utf-8") as fh:
-            for f in sorted(config.SAMPLE.glob("*.pdf")):
+            for f in sorted(config.SAMPLE.glob("*.pdf"), key=lambda p: p.name):
                 fh.write(json.dumps(triage.decide(f)) + "\n")
         cls.memo = config.BUILD / "sf_memo.md"
         cls.before = plan.build(cls.dec, cls.memo)[1]

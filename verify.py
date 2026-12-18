@@ -131,7 +131,14 @@ def check_page(before):
     run_demo_main()
     after = page.read_bytes()
     if before != after:
-        fail("docs/index.html", "regenerating it from source changed the file; commit the rebuild")
+        old = before.decode("utf-8", "replace").splitlines()
+        new = after.decode("utf-8", "replace").splitlines()
+        idx = next((i for i, (x, y) in enumerate(zip(old, new)) if x != y), min(len(old), len(new)))
+        was = old[idx][:200] if idx < len(old) else "<end of file>"
+        now = new[idx][:200] if idx < len(new) else "<end of file>"
+        fail("docs/index.html",
+             f"regenerating it from source changed line {idx + 1}; commit the rebuild\n"
+             f"       committed: {was}\n       rebuilt:   {now}")
     else:
         ok(f"{len(after):,} bytes, identical after a rebuild")
 

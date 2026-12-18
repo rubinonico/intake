@@ -178,6 +178,8 @@ TEMPLATE = r"""<!doctype html>
   <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose documents">
     <h2>Drop a folder of documents</h2>
     <p>PDF, scanned or digital. Nothing leaves this computer.</p>
+    <p>To run it on your own documents rather than watch a recording,
+      <a href="https://rubinonico.github.io/portfolio/setup.html">set it up in two minutes</a>.</p>
     <div class="picked" id="picked"></div>
     <div class="cmd" id="cmd">
       <pre>.venv/Scripts/python.exe run_demo.py --input "C:\path\to\folder"</pre>
@@ -426,7 +428,8 @@ TEMPLATE = r"""<!doctype html>
            body: JSON.stringify({ source: 'corpus' }) },
          'Running the 132-document sample...');
   });
-  drop.addEventListener('click', function () {
+  drop.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;          // the setup link is not the drop zone
     if (SERVED && !ack.checked) { say('Acknowledge the terms above first.'); return; }
     input.click();
   });

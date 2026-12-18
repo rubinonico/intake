@@ -30,6 +30,8 @@ def main():
     if not config.STORE.exists():
         sys.exit(f"missing strategy store: {config.STORE}")
     config.BUILD.mkdir(exist_ok=True)
+    # a git clone always has docs/ because index.html is committed; a downloaded copy does not
+    config.DOCS.mkdir(exist_ok=True)
 
     src = Path(sys.argv[sys.argv.index("--input") + 1]) if "--input" in sys.argv else config.SAMPLE
     supplied = None

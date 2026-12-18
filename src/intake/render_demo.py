@@ -323,7 +323,11 @@ TEMPLATE = r"""<!doctype html>
   var live = document.getElementById('live');
   var status = document.getElementById('status');
   var runsample = document.getElementById('runsample');
-  var SERVED = location.protocol === 'http:' || location.protocol === 'https:';
+  // The live endpoint only exists when this file is served by serve.py, which binds loopback. A page
+  // opened from a file, or hosted anywhere else (GitHub Pages), is a recording: keep the drop zone
+  // in recording mode instead of posting into a server that is not there.
+  var LOOPBACK = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
+  var SERVED = (location.protocol === 'http:' || location.protocol === 'https:') && LOOPBACK;
   var MAX_FILES = 8;
   var ack = document.getElementById('ack');
   var TERMS_KEY = 'intake-terms';
